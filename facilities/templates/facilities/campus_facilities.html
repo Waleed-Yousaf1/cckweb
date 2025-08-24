@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Campus Facilities - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/campus_facilities_bg.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Campus Facilities
+{% endblock %}
+
+{% block hero_subtitle %}
+  Equipped to inspire excellence, innovation, and growth.
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/about/facilities/facilities.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="facilities-container">
+  <h1 class="page-title">Campus Facilities</h1>
+  <p class="page-subtitle">Discover our world-class facilities designed to enhance your educational experience</p>
+
+  <div class="facilities-list">
+    <!-- Parents Parlour -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/parlour.jpg' %}" alt="Parents Parlour" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">Parents Parlour</h3>
+        <p class="facility-description">Construction of new Parents and Visitors Parlour near Swimming Pool, works commenced from 12th August 2024 to 15th May 2025.</p>
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'parents_parlour' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Houses -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/houses.jpg' %}" alt="Student Houses" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">Cadet Houses</h3>
+        <p class="facility-description">Cadet College Kohat has six main boarding houses and one junior house, each named after a prominent figure in Pakistan’s history. These houses foster a sense of identity, competition, and leadership among the cadets.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'house_overview' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Sports & Physical Activities -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/sports/sports.jpg' %}" alt="Sports Facilities" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">Sports & Physical Activities</h3>
+        <p class="facility-description">Sports play a vital role in cadet training, with regular inter-house competitions in various sports like football, cricket, and athletics. Qualified coaches help cadets excel both in physical fitness and teamwork.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'sports' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Campus Cafe -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/cafe/cafe.jpg' %}" alt="Campus Cafe" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">The College Cafeteria</h3>
+        <p class="facility-description">The College Cafeteria offers a variety of light snacks and meals in a comfortable setting. Cadets and staff can enjoy sandwiches, snacks, burgers, and beverages in a clean and relaxing environment.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'cafe' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Library -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/library.jpg' %}" alt="Library" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">The Digital Library</h3>
+        <p class="facility-description">The Digital Library at Cadet College Kohat boasts over 20,000 books in various subjects, along with access to international journals and magazines. It’s equipped with multimedia tools and internet-enabled computers to support modern learning.</p>
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'library' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Gymnasium -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/gym/gym.png' %}" alt="Gymnasium" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">College Gymnasium</h3>
+        <p class="facility-description">The College Gymnasium is a spacious, well-equipped facility offering gymnastic equipment and an obstacle course for indoor physical training. It helps cadets improve their fitness and endurance.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'gym' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Swimming Pool -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/pool.jpg' %}" alt="Swimming Pool" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">Swimming Pool</h3>
+        <p class="facility-description">The college features a modern swimming pool, providing cadets with a space to enhance their swimming skills and engage in water-based fitness activities.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+    <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+        <span class="btn17-arrow-slide-circle" aria-hidden="true">
+            <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+            </span>
+        </span>
+        <a href="{% url 'pool' %}" class="btn17-arrow-slide-text"> Learn More </a>
+    </button>
+</div>
+
+      </div>
+    </div>
+
+    <!-- College Hospital -->
+    <div class="facility-card">
+      <div class="facility-image">
+        <img src="{% static 'media/about/facilities/hospital/hospital.jpg' %}" alt="College Hospital" loading="lazy">
+      </div>
+      <div class="facility-content">
+        <h3 class="facility-title">College Hospital</h3>
+        <p class="facility-description">The College Hospital is a fully equipped, twenty-bed facility, offering medical care to cadets and staff. It’s supervised by a senior medical officer and has its own ambulance for emergencies.</p>
+
+        <div class="btn17 btn17-arrow-slide">
+            <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'college_hospital' %}" class="btn17-arrow-slide-text"> Learn More </a>
+            </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Staff - {{staff.name}}{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/about/staff/hero/general_bg.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  {{staff.name}}
+{% endblock %}
+
+{% block hero_subtitle %}
+  College Staff
+{% endblock %}
+
+
+
+{% block content %}
+<div class="staff-details-page">
+    <div class="staff-detail-container">
+        <!-- Main Staff Card -->
+        <div class="staff-card">
+            <!-- Left Side - Full Height Image -->
+            <div class="staff-image-section">
+                {% if staff.picture %}
+                <img src="{{ staff.picture.url }}" alt="{{ staff.name }}" class="staff-image">
+                {% else %}
+                <div class="no-image-placeholder">
+                    <svg class="no-image-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span class="no-image-text">No Image Available</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Side - Staff Details -->
+            <div class="staff-details-section">
+                <div class="staff-header">
+                    <h1 class="staff-name">{{ staff.name }}</h1>
+                    <div class="staff-position">{{ staff.position }}</div>
+                </div>
+
+                <div class="staff-info-grid">
+                    {% if staff.subject %}
+                    <div class="info-item">
+                        <div class="info-label">Subject Specialization</div>
+                        <div class="info-value">{{ staff.subject }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-item">
+                        <div class="info-label">Qualifications</div>
+                        <div class="info-value">{{ staff.qualifications|safe }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description Section - Below Card -->
+        {% if staff.description %}
+        <div class="description-container">
+            <button class="description-toggle" onclick="toggleDescription()">
+                <span class="toggle-text">View Biography</span>
+                <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+
+            <div class="description-content" id="descriptionContent">
+                <div class="description-scroll">
+                    <h3 class="description-title">Biography</h3>
+                    <div class="description-text">{{ staff.description|safe }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function toggleDescription() {
+    const content = document.getElementById('descriptionContent');
+    const button = document.querySelector('.description-toggle');
+    const toggleText = button.querySelector('.toggle-text');
+    const toggleIcon = button.querySelector('.toggle-icon');
+
+    if (content.classList.contains('expanded')) {
+        content.classList.remove('expanded');
+        toggleText.textContent = 'View Biography';
+        toggleIcon.style.transform = 'rotate(0deg)';
+    } else {
+        content.classList.add('expanded');
+        toggleText.textContent = 'Hide Biography';
+        toggleIcon.style.transform = 'rotate(180deg)';
+    }
+}
+</script>
+{% endblock %}

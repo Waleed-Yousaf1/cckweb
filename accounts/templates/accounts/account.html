@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Account - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/account.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/account.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/general/accounts.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  My Account
+{% endblock %}
+
+{% block hero_subtitle %}
+Manage your profile and preferences
+{% endblock %}
+
+{% block content %}
+  {# ————————— Messages for account page —————————— #}
+  {% if messages %}
+    <div class="message-container">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {# ———————————————————————————————————————————— #}
+
+
+  <section class="account-page">
+    <div class="account-container">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <div class="avatar-circle">
+            <span class="avatar-initials">{{ request.user.first_name.0|default:request.user.username.0|upper }}{{ request.user.last_name.0|upper|default:"" }}</span>
+          </div>
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name">
+            {% if request.user.first_name and request.user.last_name %}
+              {{ request.user.first_name }} {{ request.user.last_name }}
+            {% else %}
+              {{ request.user.username }}
+            {% endif %}
+          </h1>
+          <p class="profile-email">{{ request.user.email }}</p>
+          <div class="profile-meta">
+            <span class="meta-item">
+              <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-8 8V7a2 2 0 012-2h4a2 2 0 012 2v8M5 21h14a2 2 0 002-2v-2a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2z"/>
+              </svg>
+              Member since {{ request.user.date_joined|date:"F Y" }}
+            </span>
+            {% if request.user.is_staff %}
+              <span class="meta-item staff-badge">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Staff Member
+              </span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Stats -->
+      <div class="account-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <h3>{{ request.user.date_joined|timesince }}</h3>
+            <p>Time as member</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <h3>Active</h3>
+            <p>Account status</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <h3>Secure</h3>
+            <p>Account security</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h2 class="section-title">Quick Actions</h2>
+        <div class="action-grid">
+          <a href="#" class="action-card" onclick="showChangePasswordModal()">
+            <div class="action-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+              </svg>
+            </div>
+            <div class="action-content">
+              <h3>Change Password</h3>
+              <p>Update your account security</p>
+            </div>
+          </a>
+
+          <a href="#" class="action-card" onclick="showEditProfileModal()">
+            <div class="action-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </div>
+            <div class="action-content">
+              <h3>Edit Profile</h3>
+              <p>Update your information</p>
+            </div>
+          </a>
+
+          {% if request.user.is_staff %}
+            <a href="{% url 'admin:index' %}" class="action-card admin-card">
+              <div class="action-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div class="action-content">
+                <h3>Admin Panel</h3>
+                <p>Manage site content</p>
+              </div>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Logout Section -->
+      <div class="logout-section">
+        <button onclick="showLogoutModal()" class="logout-btn">
+          <svg class="logout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Confirm Sign Out</h3>
+          <button class="modal-close" onclick="hideLogoutModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to sign out of your account?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideLogoutModal()">Cancel</button>
+          <a href="{% url 'logout' %}" class="btn btn-danger">Sign Out</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Profile</h3>
+          <button class="modal-close" onclick="hideEditProfileModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form class="profile-form"
+                action="{% url 'edit_profile' %}"
+                method="post"
+                id="editProfileForm">
+            {% csrf_token %}
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text"
+                     name="first_name"
+                     value="{{ request.user.first_name }}"
+                     placeholder="Enter first name">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text"
+                     name="last_name"
+                     value="{{ request.user.last_name }}"
+                     placeholder="Enter last name">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email"
+                     name="email"
+                     value="{{ request.user.email }}"
+                     placeholder="Enter email">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideEditProfileModal()">Cancel</button>
+          <button type="submit" form="editProfileForm" class="btn btn-primary">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Change Password</h3>
+          <button class="modal-close" onclick="hideChangePasswordModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form class="password-form"
+                action="{% url 'change_password' %}"
+                method="post"
+                id="changePasswordForm">
+            {% csrf_token %}
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password"
+                     name="old_password"
+                     placeholder="Enter current password">
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password"
+                     name="new_password1"
+                     placeholder="Enter new password">
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password"
+                     name="new_password2"
+                     placeholder="Confirm new password">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideChangePasswordModal()">Cancel</button>
+          <button type="submit" form="changePasswordForm" class="btn btn-primary">
+            Update Password
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Privacy Policy - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/general/privacy_policy.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Privacy Policy
+{% endblock %}
+
+{% block hero_subtitle %}
+  Your Data, Our Responsibility - Transparency in Every Step
+{% endblock %}
+
+{% block content %}
+<!-- Privacy Policy Section -->
+<section class="privacy-policy-section">
+  <div class="container">
+    <!-- Header Card -->
+    <div class="policy-header-card animate-on-scroll" data-delay="0">
+      <div class="policy-header-content">
+        <div class="policy-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div class="policy-header-text">
+          <h1>Privacy Policy</h1>
+          <p class="policy-subtitle">We value your privacy and are committed to protecting your personal information</p>
+          <div class="effective-date">
+            <span class="date-label">Effective Date:</span>
+            <span class="date-value">November 1st, 2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="policy-nav animate-on-scroll" data-delay="200">
+      <h3>Quick Navigation</h3>
+      <div class="nav-grid">
+        <a href="#scope" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          <span>Scope</span>
+        </a>
+        <a href="#information" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Information We Collect</span>
+        </a>
+        <a href="#cookies" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+          </svg>
+          <span>Cookies</span>
+        </a>
+        <a href="#usage" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <span>How We Use Data</span>
+        </a>
+        <a href="#protection" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Data Protection</span>
+        </a>
+        <a href="#contact" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span>Contact Us</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Policy Content -->
+    <div class="policy-content">
+
+      <!-- Scope Section -->
+      <div class="policy-card animate-on-scroll" data-delay="400" id="scope">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <h3>Scope of This Policy</h3>
+        </div>
+        <div class="card-content">
+          <p>Cadet College Kohat is committed to respecting and safeguarding your privacy when you visit our official website at <a href="https://cck.edu.pk" class="policy-link">cck.edu.pk</a>. This policy outlines how we collect, use, and protect personal data shared with us through this platform.</p>
+
+          <div class="highlight-box">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p><strong>Important:</strong> Different departments within CCK may operate additional pages with separate data practices. Visitors should consult the privacy notices of such pages. CCK is not responsible for the privacy policies of third-party websites.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Information Collection Section -->
+      <div class="policy-card animate-on-scroll" data-delay="500" id="information">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h3>Information We Collect</h3>
+        </div>
+        <div class="card-content">
+          <p>We collect the following information to improve your experience and our services:</p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Technical Data</h5>
+                <p>IP address, browser info, device details</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Navigation Data</h5>
+                <p>Pages visited, referring URLs, on-page behavior</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Access Data</h5>
+                <p>Date and time of visits</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <p><strong>Privacy Note:</strong> This information is collected anonymously and not linked to individual identities. We also collect voluntarily submitted data through forms or surveys.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cookies Section -->
+      <div class="policy-card animate-on-scroll" data-delay="600" id="cookies">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+            </svg>
+          </div>
+          <h3>Cookies & Tracking</h3>
+        </div>
+        <div class="card-content">
+          <p>Our website uses cookies to enhance your browsing experience and provide personalized content.</p>
+
+          <div class="cookie-types">
+            <div class="cookie-type">
+              <h5>Essential Cookies</h5>
+              <p>Required for basic website functionality</p>
+              <span class="cookie-status required">Required</span>
+            </div>
+            <div class="cookie-type">
+              <h5>Analytics Cookies</h5>
+              <p>Help us understand how visitors interact with our website</p>
+              <span class="cookie-status optional">Optional</span>
+            </div>
+          </div>
+
+          <div class="cookie-control">
+            <p><strong>Cookie Control:</strong> You can disable cookies through your browser settings, though this may affect website functionality.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usage Section -->
+      <div class="policy-card animate-on-scroll" data-delay="700" id="usage">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3>How We Use Your Information</h3>
+        </div>
+        <div class="card-content">
+          <div class="usage-grid">
+            <div class="usage-item">
+              <div class="usage-number">01</div>
+              <div class="usage-content">
+                <h5>Respond to Inquiries</h5>
+                <p>Answer questions and provide requested information</p>
+              </div>
+            </div>
+            <div class="usage-item">
+              <div class="usage-number">02</div>
+              <div class="usage-content">
+                <h5>Process Applications</h5>
+                <p>Handle admissions and feedback submissions</p>
+              </div>
+            </div>
+            <div class="usage-item">
+              <div class="usage-number">03</div>
+              <div class="usage-content">
+                <h5>Improve Services</h5>
+                <p>Enhance our web presence and performance</p>
+              </div>
+            </div>
+            <div class="usage-item">
+              <div class="usage-number">04</div>
+              <div class="usage-content">
+                <h5>Send Updates</h5>
+                <p>Share relevant events and campaign information</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Protection Section -->
+      <div class="policy-card animate-on-scroll" data-delay="800" id="protection">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3>Data Protection Measures</h3>
+        </div>
+        <div class="card-content">
+          <div class="protection-grid">
+            <div class="protection-item">
+              <div class="protection-icon at-rest">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Data at Rest</h5>
+                <p>Stored in password-protected databases with restricted access controls</p>
+              </div>
+            </div>
+            <div class="protection-item">
+              <div class="protection-icon in-transit">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Data in Transit</h5>
+                <p>Secured using encrypted connections (HTTPS, SSL/TLS protocols)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="security-badge">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <div>
+              <h5>Security Commitment</h5>
+              <p>We never sell or distribute your data to third-party organizations without your explicit consent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="policy-card contact-card animate-on-scroll" data-delay="900" id="contact">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3>Questions or Concerns?</h3>
+        </div>
+        <div class="card-content">
+          <p>If you have questions about our privacy practices or believe your information has been misused, we're here to help.</p>
+
+          <div class="contact-info">
+            <div class="contact-method">
+              <div class="contact-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h5>Email Us</h5>
+                <a href="mailto:info@cck.edu.pk" class="contact-link">info@cck.edu.pk</a>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- Last Updated -->
+      <div class="policy-footer animate-on-scroll" data-delay="1000">
+        <div class="update-info">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <div>
+            <p><strong>Policy Updates:</strong> This privacy policy may be updated occasionally. Please revisit this page to stay informed. Continued use of our site implies acceptance of any changes made.</p>
+            <p class="last-updated">Last updated: November 1st, 2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

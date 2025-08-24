@@ -1,0 +1,106 @@
+<!-- navbar.html -->
+{% load static %}
+
+<!-- Overlay Navigation -->
+<div class="nav-overlay" id="navOverlay">
+  <!-- Close Button removed -->
+
+  <!-- Content columns -->
+  <div class="nav-content">
+    <!-- Column 1: Main menu -->
+    <div class="nav-column">
+      <ul class="main-menu">
+        <li class="menu-item"><a href="/">Home</a></li>
+        <li class="menu-item has-submenu" data-menu="about"><span class="menu-text"><a href="/about/">About Us</a></span></li>
+        <li class="menu-item has-submenu" data-menu="academics"><span class="menu-text">Academics</span></li>
+        <li class="menu-item has-submenu" data-menu="announcements"><span class="menu-text">Announcements & Updates</span></li>
+        <li class="menu-item has-submenu" data-menu="resources"><span class="menu-text">Resources</span></li>
+      </ul>
+    </div>
+
+    <!-- Column 2: Submenu for About & Academics -->
+    <div class="nav-column submenu-panel" id="submenu-about">
+      <ul class="submenu">
+        <li class="submenu-item"><a href="/about/mission_and_history/">Mission & History</a></li>
+        <li class="submenu-item"><a href="/about/leadership_staff_overview/">Leadership & Staff</a></li>
+        <li class="submenu-item"><a href="/about/campus_facilities/">Campus & Facilities</a></li>
+      </ul>
+    </div>
+    <div class="nav-column submenu-panel" id="submenu-academics">
+      <ul class="submenu">
+        <li class="submenu-item"><a href="/academic/exam_results/">Examinations Result</a></li>
+        <li class="submenu-item"><a href="/academic/admissions_process/">Admissions Process</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Submenu for Announcements & Resources -->
+    <div class="nav-column submenu-panel" id="submenu-announcements">
+      <ul class="submenu">
+        <li class="submenu-item"><a href="/updates/articles/">News & Events</a></li>
+        <li class="submenu-item"><a href="/updates/special_events/">Annual & Special Events</a></li>
+        <li class="submenu-item"><a href="/updates/career_opportunities/">Careers</a></li>
+      </ul>
+    </div>
+    <div class="nav-column submenu-panel" id="submenu-resources">
+      <ul class="submenu">
+        <li class="submenu-item"><a href="/resources/photo_gallery/">Photo Gallery</a></li>
+        <li class="submenu-item"><a href="/resources/contact_us/">Contact Us</a></li>
+        <li class="submenu-item"><a href="/resources/download_center/">Download Center</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== MOBILE NAVIGATION ===== -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-header">
+    <!-- Mobile close button removed -->
+  </div>
+  <ul class="mobile-menu">
+    <li><a href="/">Home</a></li>
+
+    <li class="has-children">
+      <button type="button" class="toggle-btn">
+        About Us <span class="arrow">▾</span>
+      </button>
+      <ul class="mobile-submenu">
+        <li><a href="/about/mission_and_history/">Mission & History</a></li>
+        <li><a href="/about/leadership_staff_overview/">Leadership & Staff</a></li>
+        <li><a href="/about/campus_facilities/">Campus & Facilities</a></li>
+      </ul>
+    </li>
+
+    <li class="has-children">
+      <button type="button" class="toggle-btn">
+        Academics <span class="arrow">▾</span>
+      </button>
+      <ul class="mobile-submenu">
+        <li><a href="/academic/exam_results/">Examinations Result</a></li>
+        <li><a href="/academic/admissions_process/">Admissions Process</a></li>
+      </ul>
+    </li>
+
+    <li class="has-children">
+      <button type="button" class="toggle-btn">
+        Announcements & Updates <span class="arrow">▾</span>
+      </button>
+      <ul class="mobile-submenu">
+        <li><a href="/updates/articles/">News & Events</a></li>
+        <li><a href="/updates/special_events/">Annual & Special Events</a></li>
+        <li><a href="/updates/career_opportunities/">Careers</a></li>
+      </ul>
+    </li>
+
+    <li class="has-children">
+      <button type="button" class="toggle-btn">
+        Resources <span class="arrow">▾</span>
+      </button>
+      <ul class="mobile-submenu">
+        <li><a href="/resources/photo_gallery/">Photo Gallery</a></li>
+        <li><a href="/resources/contact_us/">Contact Us</a></li>
+        <li><a href="/resources/download_center/">Download Center</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block hero %}{% endblock %}
+
+{% block title %}Home - Cadet College Kohat{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Carousel Background -->
+<section class="hero-section">
+    <!-- Background Images Container -->
+    <div class="hero-backgrounds" 
+         data-hero-1="{% static 'media/home_hero/hero1.jpg' %}"
+         data-hero-2="{% static 'media/home_hero/hero2.jpg' %}"
+         data-hero-3="{% static 'media/home_hero/hero3.jpg' %}">
+    </div>
+
+    <!-- Dark Overlay for Text Readability -->
+    <div class="hero-overlay"></div>
+
+    <!-- Animated White Lines -->
+    <div class="hero-lines">
+        <div class="hero-line left"></div>
+        <div class="hero-line right"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+        <h1 class="hero-title">From Darkness Unto Light</h1>
+        <p class="hero-subtitle">Cadet College Kohat</p>
+    </div>
+
+    <!-- Carousel Navigation Dots (Optional) -->
+    <div class="hero-dots">
+        <!-- Dots will be generated dynamically by JavaScript -->
+    </div>
+</section>
+<!-- =========================================
+             FEATURE CARDS
+========================================= -->
+<section class="feature-cards">
+  <div class="cards-container">
+    <!-- Card 1 -->
+    <div class="c-card-link-wrapper">
+      <div class="c-card">
+        <div class="c-card__media"
+             style="background-image: url('{% static 'media/home/lateral_result.jpg' %}');">
+        </div>
+        <div class="c-card__content">
+          <h3 class="c-card__title"><span>8th Class Admissions 2026</span></h3>
+          <div class="c-card__description">
+            <p>Online Applications are invited for Admissions to 8th Class (62nd Entry) – 2026</p>
+          </div>
+        </div>
+        <a class="c-card__wrapper-link"
+           href="{% url 'admissions_process' %}"
+           aria-labelledby=""
+           aria-describedby="">
+          Learn more about LOVB
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="c-card-link-wrapper">
+      <div class="c-card">
+        <div class="c-card__media"
+             style="background-image: url({% static  'media/home/development_projects.jpeg' %});">
+        </div>
+        <div class="c-card__content">
+          <h3 class="c-card__title"><span>Construction & Development Projects</span></h3>
+          <div class="c-card__description">
+            <p>Check the details of the latest construction and development projects in the college.</p>
+          </div>
+        </div>
+        <a class="c-card__wrapper-link"
+           href="{% url 'development_projects' %}"
+           aria-labelledby=""
+           aria-describedby="">
+          Learn more about our program
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     PRINCIPAL’S COMMITMENT SECTION
+========================================= -->
+<section class="principal-section">
+  <div class="container principal-container">
+    <div class="principal-photo">
+      <img src="{% static 'media/home_hero/hero1.jpg' %}"
+           alt="Principal of Cadet College Kohat">
+    </div>
+    <div class="principal-content">
+      <h2>Principal's Commitment</h2>
+      <blockquote>
+        <p>
+            At Cadet College Kohat, we are dedicated to fostering both moral and intellectual growth. Our mission is to provide an enriching learning environment that nurtures excellence in all areas while instilling strong social and ethical values.<br>
+
+            We strive to equip our Student Cadets with the confidence and skills necessary to become self-reliant, compassionate, and resilient individuals. Our goal is to shape responsible citizens who uphold justice, integrity, and human dignity, prioritize the greater good over personal interests, and remain steadfast in their commitment to the Rule of Law.
+        </p>
+        <footer>— Brig. (R) Tufail Muhammad Khan, Principal</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- =========================================
+     ADMISSION/JOBS SECTION
+========================================= -->
+<section class="admission-section">
+  <div class="container">
+    <h2 class="section-title">Admission Portal / Jobs Opportunities</h2>
+    <div class="admission-cards">
+
+      <!-- Card 1 -->
+      <div class="admission-card">
+        <div class="admission-icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <h3>Admission Portal</h3>
+        <p>Here’s a simple guide to help you complete the admission process for Cadet College Kohat. You will experience smooth application process.</p>
+        <a class="admission-btn" href="https://admission.cck.edu.pk/">Admission Portal</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="admission-card">
+        <div class="admission-icon">
+          <i class="fa fa-book"></i>
+        </div>
+        <h3>Admission Process</h3>
+        <p>Get ready for the 8th Class Entry Test at Cadet College Kohat with our detailed syllabus covering English, Mathematics, and Urdu/Islamiat.</p>
+        <a class="admission-btn" href="{% url 'admissions_process' %}">Discover More</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="admission-card">
+        <div class="admission-icon">
+          <i class="fa fa-file-text"></i>
+        </div>
+        <h3>Past Papers</h3>
+        <p>Prepare for success with our collection of past papers for the 8th Class Entry Test at Cadet College Kohat.</p>
+        <a class="admission-btn" href="{% url 'resources:download_center'%}">Discover More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- =========================================
+     BEYOND BOOKS SECTION
+========================================= -->
+<!-- Add this section to your home.html template -->
+<section class="cadet-section" id="cadet-section">
+    <div class="cadet-container">
+        <div class="cadet-content">
+            <div class="accent-line animate-on-scroll" data-delay="0"></div>
+            <h1 class="cadet-title animate-on-scroll" data-delay="200">Beyond Books – Discipline & Brotherhood</h1>
+            <p class="cadet-description animate-on-scroll" data-delay="400">
+                Cadet life at CCK blends academics, discipline, and adventure—building resilience,
+                leadership, and a strong sense of duty through diverse activities.
+            </p>
+
+            <div class="features-grid animate-on-scroll" data-delay="600">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Training & Sports</h3>
+                    <p class="feature-description">
+                        Fitness, sports, and drills for strength and teamwork.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Clubs & Societies</h3>
+                    <p class="feature-description">
+                        Clubs that inspire creativity and critical thinking.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Leadership Training</h3>
+                    <p class="feature-description">
+                        Leadership built through discipline and training.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Community Outreach</h3>
+                    <p class="feature-description">
+                        Cadets give back through community service.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+
+<!-- ============================
+     CADETS LIFE SECTION
+============================= -->
+<section class="cadets-life-section">
+  <div class="container">
+    <h2 class="cadets-title">Cadets Life</h2>
+    <div class="cadets-cards">
+
+      <div class="cadets-card animate-on-scroll ">
+        <img src="{% static 'media/home_hero/hero1.jpg' %}" alt="Inter-House Championship">
+        <h3>Inter-House Championship</h3>
+        <p>
+          🏆 A.H claims victory in the <strong>Championship Trophy 2024</strong> after an intense series of competitions in academics, sports, and discipline. Rustam House shines in the Drill Competition, with Cadet Wajahat Haneef named <strong>Best Drill Commander</strong>.
+        </p>
+        <a href="{% url 'inter_house_results'%}" class="cadets-btn">🥇 View Full Results</a>
+      </div>
+
+      <div class="cadets-card animate-on-scroll">
+        <img src="{% static 'media/home_hero/hero2.jpg' %}" alt="Sports & Activities">
+        <h3>Sports & Activities</h3>
+        <p>
+          Sports play a vital role in cadet training, promoting discipline and teamwork. Annual Inter-House competitions feature various sports, with expert coaching and matches against sister institutions.
+        </p>
+        <a href="{% url 'sports' %}" class="cadets-btn">Explore More</a>
+      </div>
+
+      <div class="cadets-card animate-on-scroll">
+        <img src="{% static 'media/home_hero/hero3.jpg' %}" alt="Achievements & Honour Roll">
+        <h3>Achievements & Honour Roll</h3>
+        <p>
+          <strong>Competitions</strong> showcase CCK cadets' skills in sports, academics, and more. Every year, houses compete for the championship in a variety of events. Celebrate their excellence and teamwork!
+        </p>
+        <a href="{% url 'honour_roll'%}" class="cadets-btn">Discover More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===================
+   Admissions Open Banner
+======================-->
+
+{% if admissions_open %}
+<section class="admissions-banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-container">
+
+    <!-- Left Text Section -->
+    <div class="banner-text">
+      <h2>NEW ENTRY ADMISSION</h2>
+      <p class="subheading">8th Class 2026 (All Streams)</p>
+      <p>
+        Registration for Admission in 8th Class will open from
+        <strong>15th July 2025</strong> through online portal at
+        <a href="https://www.cck.edu.pk" target="_blank">www.cck.edu.pk</a> with Rs.3000/- (Non‑refundable).
+        Entry Test will be held in November 2025 at Kohat, Peshawar, Rawalpindi & other designated centres.
+        No hardcopy of admission form is required. Students currently in 7th or 8th class may apply.
+        Maximum age limit is 14.5 years as of 1st April {{ admissions_year }}.
+        Selected candidates will join in April {{ admissions_year }}.
+      </p>
+      <a href="{% url 'admissions_process' %}" class="banner-btn">Apply Now</a>
+    </div>
+
+    <!-- Right Timer Section -->
+    <div class="banner-timer">
+      <div id="clock" class="time-count" data-timestamp="{{ admissions_timestamp }}">
+        <div class="time-entry days"><span>00</span> Days</div>
+        <div class="time-entry hours"><span>00</span> Hours</div>
+        <div class="time-entry minutes"><span>00</span> Minutes</div>
+        <div class="time-entry seconds"><span>00</span> Seconds</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+
+
+
+<!-- ===========================
+     ANNOUNCEMENTS & UPDATES
+============================== -->
+<section class="updates-section">
+  <div class="container">
+    <h2 class="updates-title">Announcements & Updates</h2>
+    <div class="updates-cards">
+      {% for article in latest_articles %}
+      <div class="update-card">
+        {% if article.thumbnail %}
+        <div class="update-thumb"
+             style="background-image: url('{{ article.thumbnail.url }}');">
+            <div class="thumb-overlay"></div>
+        </div>
+        {% endif %}
+        <div class="update-content">
+          <h3>{{ article.title }}</h3>
+          <p>{{ article.content|truncatewords:30|safe }}</p>
+          <a href="{% url 'updates:article_detail' slug=article.slug %}" class="read-more-btn">Read More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="updates-more">
+      <a href="{% url 'updates:articles' %}" class="btn">View All Updates</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+{% endblock %}

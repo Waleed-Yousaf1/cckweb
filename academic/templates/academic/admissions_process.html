@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admission - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/academic/admissions.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/academic/admissions.js' %}"></script>
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/academic/academics_1.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Admissions Process
+{% endblock %}
+
+{% block hero_subtitle %}
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admission-process-section">
+  <div class="container">
+    <div class="process-header">
+      <h2 class="section-title slide-up animate-fade-in">Student Intake Process</h2>
+      <p class="process-subtitle">Follow these simple steps to complete your admission application</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="step-item" data-step="1">
+        <div class="step-number">
+          <span>1</span>
+        </div>
+        <div class="step-content">
+          <h3>Open Incognito Browser</h3>
+          <p>Open Google Chrome (or any browser) and press <kbd>Ctrl + Shift + N</kbd> to open an Incognito or Private window.</p>
+          <div class="step-icon">
+            <i class="browser-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="2">
+        <div class="step-number">
+          <span>2</span>
+        </div>
+        <div class="step-content">
+          <h3>Visit Admission Portal</h3>
+          <p>Navigate to <a href="https://admission.cck.edu.pk" target="_blank" class="portal-link">admission.cck.edu.pk</a></p>
+          <div class="step-icon">
+            <i class="globe-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="3">
+        <div class="step-number">
+          <span>3</span>
+        </div>
+        <div class="step-content">
+          <h3>Access Your Account</h3>
+          <p>Click on <strong>Account</strong> to proceed to the login section.</p>
+          <div class="step-icon">
+            <i class="account-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="4">
+        <div class="step-number">
+          <span>4</span>
+        </div>
+        <div class="step-content">
+          <h3>Register or Login</h3>
+          <p>If you don't have an account, click <strong>Register</strong>; otherwise, log in with your existing credentials.</p>
+          <div class="important-note">
+            <strong>Important:</strong> Be sure to note your ID and password for future reference.
+          </div>
+          <div class="step-icon">
+            <i class="login-icon"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="step-item" data-step="5">
+        <div class="step-number">
+          <span>5</span>
+        </div>
+        <div class="step-content">
+          <h3>Start Application</h3>
+          <p>Once logged in, click <strong>Apply Now</strong> to begin your admission application.</p>
+          <div class="step-icon">
+            <i class="apply-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="6">
+        <div class="step-number">
+          <span>6</span>
+        </div>
+        <div class="step-content">
+          <h3>Generate Bank Receipt</h3>
+          <p>Generate the bank receipt for fee payment as instructed in the portal.</p>
+          <div class="step-icon">
+            <i class="receipt-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" data-step="7">
+        <div class="step-number">
+          <span>7</span>
+        </div>
+        <div class="step-content">
+          <h3>Upload Documents</h3>
+          <p>Upload your recent photograph and the paid bank receipt as required.</p>
+          <div class="upload-requirements">
+            <ul>
+              <li>Recent passport-size photograph</li>
+              <li>Paid bank receipt (clear scan/photo)</li>
+            </ul>
+          </div>
+          <div class="step-icon">
+            <i class="upload-icon"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="step-item" data-step="8">
+        <div class="step-number">
+          <span>8</span>
+        </div>
+        <div class="step-content">
+          <h3>Complete Application</h3>
+          <p>Fill in all the required details carefully and accurately.</p>
+          <div class="step-icon">
+            <i class="form-icon"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="step-item" data-step="9">
+        <div class="step-number">
+          <span>9</span>
+        </div>
+        <div class="step-content">
+          <h3>Save or Submit</h3>
+          <p>Choose to <strong>Save</strong> the form if you're not finished, or <strong>Submit</strong> it if you're done.</p>
+          <div class="step-icon">
+            <i class="save-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item final-step" data-step="10">
+        <div class="step-number">
+          <span>10</span>
+        </div>
+        <div class="step-content">
+          <h3>Print Roll Number</h3>
+          <p>A week before the written test, log in to your account and print your roll number slip.</p>
+          <div class="final-note">
+            <strong>Remember:</strong> Keep checking your account regularly for updates and announcements.
+          </div>
+          <div class="step-icon">
+            <i class="print-icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <div class="help-card">
+        <h3>Need Help?</h3>
+        <p>If you encounter any issues during the application process, please contact our admissions office.</p>
+        <div class="contact-info">
+          <p><strong>Email:</strong> admissions@cck.edu.pk</p>
+          <p><strong>Phone:</strong> +92-XXX-XXXXXXX</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

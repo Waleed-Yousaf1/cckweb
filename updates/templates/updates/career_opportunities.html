@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Career Opportunities - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/updates/career_opportunities.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/updates/career_opportunities.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/updates/career_opportunities.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Career Opportunities
+{% endblock %}
+
+{% block hero_subtitle %}
+  Join our team of dedicated educators and professionals at Cadet College Kohat - Building Leaders for Tomorrow
+{% endblock %}
+
+{% block content %}
+
+<section class="careers-section">
+  <div class="container">
+
+    <!-- Career Overview -->
+    <div class="career-overview">
+      <div class="overview-content">
+        <h2 class="section-title">
+          <span class="title-icon">💼</span>
+          Why Work With Us?
+        </h2>
+        <p class="overview-text">
+          At Cadet College Kohat, we believe in nurturing not just our cadets, but also our faculty and staff.
+          Join a prestigious institution with a rich legacy of excellence in education and character building.
+        </p>
+
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <div class="highlight-icon">🎯</div>
+            <h3>Excellence in Education</h3>
+            <p>Be part of an institution known for academic excellence and character development</p>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">🏆</div>
+            <h3>Professional Growth</h3>
+            <p>Opportunities for continuous learning and career advancement</p>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">🤝</div>
+            <h3>Collaborative Environment</h3>
+            <p>Work alongside dedicated professionals in a supportive team environment</p>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">🌟</div>
+            <h3>Make a Difference</h3>
+            <p>Shape the future leaders of Pakistan through quality education</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Openings Section -->
+    <div class="job-openings-section">
+      <h2 class="section-title">
+        <span class="title-icon">📋</span>
+        Current Vacant Positions
+      </h2>
+
+      {% if job_openings %}
+        <div class="jobs-grid" id="jobsGrid">
+          {% for job in job_openings %}
+          <div class="job-card" data-job-id="{{ job.id }}">
+            <div class="job-header">
+              <div class="job-title-section">
+                <h3 class="job-title">{{ job.title }}</h3>
+                <div class="job-meta">
+                  <span class="job-scale">Scale: {{ job.scale }}</span>
+                  <span class="job-status">Open</span>
+                </div>
+              </div>
+              <button class="expand-btn" onclick="toggleJobDetails({{ job.id }})">
+                <span class="expand-icon">+</span>
+              </button>
+            </div>
+
+            <div class="job-summary">
+              <div class="summary-item">
+                <span class="summary-icon">🎓</span>
+                <span class="summary-text">{{ job.qualification|truncatewords:8|safe }}</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-icon">📅</span>
+                <span class="summary-text">Age Limit: {{ job.age_limit }}</span>
+              </div>
+            </div>
+
+            <div class="job-details" id="jobDetails{{ job.id }}" style="display: none;">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <strong class="detail-label">Scale:</strong>
+                  <span class="detail-value">{{ job.scale }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <strong class="detail-label">Age Limit:</strong>
+                  <span class="detail-value">{{ job.age_limit }}</span>
+                </div>
+
+                <div class="detail-item full-width">
+                  <strong class="detail-label">Qualification Required:</strong>
+                  <span class="detail-value">{{ job.qualification|safe }}</span>
+                </div>
+
+                {% if job.preference %}
+                <div class="detail-item full-width">
+                  <strong class="detail-label">Preference:</strong>
+                  <span class="detail-value">{{ job.preference|safe }}</span>
+                </div>
+                {% endif %}
+
+                {% if job.description %}
+                <div class="detail-item full-width">
+                  <strong class="detail-label">Job Description:</strong>
+                  <div class="detail-value job-description">{{ job.description|safe }}</div>
+                </div>
+                {% endif %}
+              </div>
+
+              <div class="job-actions">
+                <button class="btn-primary" onclick="scrollToApplication()">
+                  <span class="btn-icon">📝</span>
+                  Apply Now
+                </button>
+                <button class="btn-secondary" onclick="shareJob('{{ job.title }}')">
+                  <span class="btn-icon">📤</span>
+                  Share Job
+                </button>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="no-jobs">
+          <div class="no-jobs-icon">💼</div>
+          <h3>No Current Openings</h3>
+          <p>We don't have any job openings at the moment, but we're always looking for talented individuals. Please check back regularly or submit your CV for future opportunities.</p>
+          <button class="btn-primary" onclick="scrollToApplication()">
+            Submit CV for Future Opportunities
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="benefits-section">
+      <h2 class="section-title">
+        <span class="title-icon">🎁</span>
+        Benefits & Compensation
+      </h2>
+
+      <div class="benefits-grid">
+        <div class="benefit-card highlight">
+          <div class="benefit-icon">💰</div>
+          <h3>Competitive Salary</h3>
+          <p>Attractive salary package as per Government/College rules with regular increments</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">📈</div>
+          <h3>Additional Allowances</h3>
+          <ul class="benefit-list">
+            <li>25% Cadet College Kohat (CCK) Allowance</li>
+          </ul>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🏠</div>
+          <h3>Accommodation</h3>
+          <p>On-campus accommodation provided as per College rules and availability</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">📚</div>
+          <h3>Professional Development</h3>
+          <p>Opportunities for training, workshops, and career advancement</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🏥</div>
+          <h3>Healthcare Benefits</h3>
+          <p>Medical facilities and healthcare support for employees</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🎓</div>
+          <h3>Educational Environment</h3>
+          <p>Work in a prestigious educational institution with excellent facilities</p>
+        </div>
+      </div>
+
+      <div class="conditions-notice">
+        <h3>Important Conditions</h3>
+        <div class="conditions-grid">
+          <div class="condition-item">
+            <span class="condition-icon">⏰</span>
+            <span>Minimum 5-year service bond required upon selection</span>
+          </div>
+          <div class="condition-item">
+            <span class="condition-icon">📅</span>
+            <span>Age relaxation applicable as per Government rules</span>
+          </div>
+          <div class="condition-item">
+            <span class="condition-icon">💸</span>
+            <span>No TA/DA provided for test/interview</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Process -->
+    <div class="application-section" id="applicationSection">
+      <h2 class="section-title">
+        <span class="title-icon">📝</span>
+        How to Apply
+      </h2>
+
+      <div class="application-process">
+        <div class="process-steps">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Download Application Form</h3>
+              <p>Get the official job application form from our website</p>
+              <a href="/media/download_center/job-application.pdf" class="download-btn" id="downloadFormBtn">
+                <span class="download-icon">📄</span>
+                Download Form
+              </a>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Complete Your Application</h3>
+              <p>Fill out the form completely and gather all required documents</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Submit Application</h3>
+              <p>Send your complete application via Courier/Post to:</p>
+              <div class="address-card">
+                <strong>The Principal</strong><br>
+                <strong>Cadet College Kohat</strong><br>
+                Kohat, Khyber Pakhtunkhwa, Pakistan
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Required Documents -->
+    <div class="documents-section">
+      <h2 class="section-title">
+        <span class="title-icon">📋</span>
+        Required Documents
+      </h2>
+
+      <div class="documents-grid">
+        <div class="document-category">
+          <h3>For Application Submission</h3>
+          <div class="document-list">
+            <div class="document-item">
+              <span class="doc-icon">📄</span>
+              <span>Completed application form</span>
+            </div>
+            <div class="document-item">
+              <span class="doc-icon">🎓</span>
+              <span>Attested copies of academic certificates</span>
+            </div>
+            <div class="document-item">
+              <span class="doc-icon">📜</span>
+              <span>Attested copies of testimonials</span>
+            </div>
+            <div class="document-item">
+              <span class="doc-icon">📸</span>
+              <span>Two recent passport-size photographs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="document-category">
+          <h3>For Test & Interview</h3>
+          <div class="document-list">
+            <div class="document-item">
+              <span class="doc-icon">📋</span>
+              <span>Original academic certificates</span>
+            </div>
+            <div class="document-item">
+              <span class="doc-icon">🆔</span>
+              <span>Original CNIC/Passport</span>
+            </div>
+            <div class="document-item">
+              <span class="doc-icon">📝</span>
+              <span>Test admit card (if applicable)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="important-notice">
+        <div class="notice-icon">⚠️</div>
+        <div class="notice-content">
+          <strong>Important:</strong> Original documents must be presented at the time of interview.
+          Candidates are responsible for bringing all required documents.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="contact-section">
+      <h2 class="section-title">
+        <span class="title-icon">📞</span>
+        Contact Information
+      </h2>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">🌐</div>
+          <h3>Website</h3>
+          <a href="http://www.cck.edu.pk/" target="_blank" class="contact-link">
+            www.cck.edu.pk
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <h3>Email</h3>
+          <a href="mailto:careers@cck.edu.pk" class="contact-link">
+            careers@cck.edu.pk
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h3>Phone</h3>
+          <a href="tel:+92-XXX-XXXXXXX" class="contact-link">
+            +92-XXX-XXXXXXX
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3>Address</h3>
+          <div class="contact-address">
+            Cadet College Kohat<br>
+            Kohat, Khyber Pakhtunkhwa<br>
+            Pakistan
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section">
+      <div class="cta-content">
+        <h2>Ready to Join Our Team?</h2>
+        <p>Take the first step towards a rewarding career at Cadet College Kohat</p>
+        <div class="cta-buttons">
+          <button class="btn-primary large" onclick="scrollToApplication()">
+            <span class="btn-icon">📝</span>
+            Start Your Application
+          </button>
+          <a href="http://www.cck.edu.pk/" target="_blank" class="btn-secondary large">
+            <span class="btn-icon">🌐</span>
+            Visit Our Website
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-tagline">
+        <img src="{% static 'media/college_logo/logo.png' %}" alt="College Logo" class="site-logo">
+        <div class="tagline-text">
+          <strong>Cadet College Kohat</strong><br>
+          Building Leaders for Tomorrow
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Share Modal -->
+<div class="share-modal" id="shareModal" style="display: none;">
+  <div class="modal-overlay" onclick="closeShareModal()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Share Job Opening</h3>
+      <button class="modal-close" onclick="closeShareModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="share-options">
+        <button class="share-option" onclick="shareVia('whatsapp')">
+          <span class="share-icon">💬</span>
+          <span>WhatsApp</span>
+        </button>
+        <button class="share-option" onclick="shareVia('facebook')">
+          <span class="share-icon">📘</span>
+          <span>Facebook</span>
+        </button>
+        <button class="share-option" onclick="shareVia('twitter')">
+          <span class="share-icon">🐦</span>
+          <span>Twitter</span>
+        </button>
+        <button class="share-option" onclick="shareVia('linkedin')">
+          <span class="share-icon">💼</span>
+          <span>LinkedIn</span>
+        </button>
+      </div>
+      <div class="copy-link-section">
+        <input type="text" id="shareUrl" readonly>
+        <button onclick="copyShareLink()">Copy Link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

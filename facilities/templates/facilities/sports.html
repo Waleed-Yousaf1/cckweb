@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sports - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/sports.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Sports
+{% endblock %}
+
+{% block hero_subtitle %}
+  Competitive Spirit, Cadet Pride, Lifelong Lessons
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">Building Strength, Character & Team Spirit</h2>
+    <p class="section-text">
+      At Cadet College Kohat, sports are not just games — they are a way of life. Physical training and competitive sports are woven into the fabric of cadet life, nurturing discipline, resilience, leadership, and a spirit of healthy competition. Every cadet is encouraged to push their limits, stay active, and represent their House with pride.
+    </p>
+
+    <h3 class="subheading">Comprehensive Sports Program</h3>
+    <p class="section-text">
+      A wide range of <strong>indoor and outdoor sports</strong> ensures holistic development:
+    </p>
+    <ul class="sports-list">
+      <li><strong>Outdoor:</strong> Hockey, Football, Cricket, Basketball, Athletics</li>
+      <li><strong>Indoor:</strong> Table Tennis, Badminton, Shooting</li>
+    </ul>
+    <p class="section-text">
+      Qualified coaches guide cadets in mastering techniques and strategies while ensuring proper fitness training and sportsmanship.
+    </p>
+
+    <h3 class="subheading">Inter-House Competitions</h3>
+    <p class="section-text">
+      Each year, a series of structured <strong>Inter-House tournaments</strong> are held for both <strong>Junior and Senior divisions</strong>. These events ignite House pride, foster teamwork, and spotlight individual talent. Whether on the field, the court, or the track, every game is a chance to grow, compete, and excel.
+    </p>
+
+    <h3 class="subheading">Competitive Fixtures</h3>
+    <p class="section-text">
+      Beyond internal competitions, Cadet College Kohat organizes <strong>annual sports fixtures</strong> with <strong>sister institutions</strong> — offering cadets the opportunity to test their skills, broaden their horizons, and build lifelong camaraderie through sportsmanship.
+    </p>
+
+    <h3 class="subheading">Training for Life</h3>
+    <p class="section-text">
+      Through sports, cadets don’t just build stronger bodies — they build <strong>sharper minds and stronger character</strong>. The values learned on the field translate into real-life leadership and personal discipline, making every match a lesson in life itself.
+    </p>
+
+    <div class="house-card images-section" style="--house-accent-color: var(--brand-blue);">
+      <h3>Sports Gallery</h3>
+      <div class="carousel-container">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="sportsCarouselTrack">
+            <div class="carousel-slide active">
+              <img src="{% static 'media/about/facilities/sports/1.jpg' %}" alt="Football training" loading="lazy">
+              <div class="carousel-caption">Inter-House Basketball: Rustam vs Khushal</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/2.jpg' %}" alt="Annual Sports Day" loading="lazy">
+              <div class="carousel-caption">Annual Parents Day Horse Riding Competition</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/3.jpg' %}" alt="Cadets in relay race" loading="lazy">
+              <div class="carousel-caption">High Jumping</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/4.jpg' %}" alt="Basketball match" loading="lazy">
+              <div class="carousel-caption">Tug of War</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/5.jpg' %}" alt="Swimming competition" loading="lazy">
+              <div class="carousel-caption">Track Race</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/6.jpg' %}" alt="Athletics long jump" loading="lazy">
+              <div class="carousel-caption">Intense Football Match between Houses</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/7.jpg' %}" alt="Volleyball team" loading="lazy">
+              <div class="carousel-caption">Inter-House Cricket Championship</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/8.jpg' %}" alt="Cricket practice" loading="lazy">
+              <div class="carousel-caption">Cadets practicing cricket</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/9.jpg' %}" alt="Tennis match" loading="lazy">
+              <div class="carousel-caption">Hockey Match - Khushal vs Iqbal</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/sports/10.jpg' %}" alt="Hockey team" loading="lazy">
+              <div class="carousel-caption">Football College Team in action</div>
+            </div>
+          </div>
+
+          <!-- Navigation arrows -->
+          <button class="carousel-btn carousel-btn-prev" id="sportsPrevBtn" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="carousel-btn carousel-btn-next" id="sportsNextBtn" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="sportsCarouselDots">
+          <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+          <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+          <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+          <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+          <button class="carousel-dot" data-slide="4" aria-label="Go to slide 5"></button>
+          <button class="carousel-dot" data-slide="5" aria-label="Go to slide 6"></button>
+          <button class="carousel-dot" data-slide="6" aria-label="Go to slide 7"></button>
+          <button class="carousel-dot" data-slide="7" aria-label="Go to slide 8"></button>
+          <button class="carousel-dot" data-slide="8" aria-label="Go to slide 9"></button>
+          <button class="carousel-dot" data-slide="9" aria-label="Go to slide 10"></button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Download Center - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/resources/download_center.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/resources/download_center.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/resources/download_center.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Download Center
+{% endblock %}
+
+{% block hero_subtitle %}
+  Access important documents, forms, and resources for Cadet College Kohat
+{% endblock %}
+
+{% block content %}
+
+<section class="download-section">
+  <div class="container">
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-file-download"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ total_files }}</h3>
+            <p class="stat-label">Available Files</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-download"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ total_downloads }}</h3>
+            <p class="stat-label">Total Downloads</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">24/7</h3>
+            <p class="stat-label">Access Available</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="search-section">
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for documents, forms, or resources..."
+            class="search-input"
+          >
+          <button type="button" class="search-clear" id="clearSearch" style="display: none;">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="search-results-count" id="searchCount" style="display: none;">
+          <span id="resultCount">0</span> files found
+        </div>
+      </div>
+    </div>
+
+    <!-- Files Section -->
+    <div class="files-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-folder-open"></i>
+          Available Downloads
+        </h2>
+        <p class="section-subtitle">Click on any file to download instantly</p>
+      </div>
+
+      <!-- Files Grid -->
+      <div class="files-grid" id="filesGrid">
+        {% include 'resources/partials/file_list.html' %}
+      </div>
+
+      <!-- No Files Message -->
+      {% if not files %}
+      <div class="no-files-message">
+        <div class="no-files-icon">
+          <i class="fas fa-folder-open"></i>
+        </div>
+        <h3>No Files Available</h3>
+        <p>There are currently no downloadable files available. Please check back later.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Help Section -->
+    <div class="help-section">
+      <div class="help-content">
+        <h3>
+          <i class="fas fa-question-circle"></i>
+          Need Help?
+        </h3>
+        <div class="help-grid">
+          <div class="help-item">
+            <h4>Download Issues?</h4>
+            <p>If you're having trouble downloading files, try using a different browser or clear your browser cache.</p>
+          </div>
+          <div class="help-item">
+            <h4>File Not Opening?</h4>
+            <p>Make sure you have the appropriate software installed (Adobe Reader for PDFs, etc.).</p>
+          </div>
+          <div class="help-item">
+            <h4>Need Specific Document?</h4>
+            <p>Can't find what you're looking for? <a href="{% url 'resources:contact_us' %}">Contact us</a> and we'll help you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Downloads Section -->
+    {% if files %}
+    <div class="recent-section">
+      <h3>
+        <i class="fas fa-clock"></i>
+        Recently Added
+      </h3>
+      <div class="recent-files">
+        {% for file in files|slice:":3" %}
+        <div class="recent-file">
+          <div class="recent-file-icon">
+            <i class="fas fa-file-{{ file.get_file_extension|lower }}"></i>
+          </div>
+          <div class="recent-file-content">
+            <h4>{{ file.title }}</h4>
+            <p>{{ file.description|truncatewords:15 }}</p>
+            <span class="recent-file-date">{{ file.created_at|date:"M d, Y" }}</span>
+          </div>
+          <a href="{% url 'resources:download_file' file.id %}" class="recent-download-btn">
+            <i class="fas fa-download"></i>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display: none;">
+  <div class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Searching...</p>
+  </div>
+</div>
+
+{% endblock %}

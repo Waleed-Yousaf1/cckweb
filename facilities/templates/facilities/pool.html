@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Swimming Pool - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/pool.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Swimming Pool
+{% endblock %}
+
+{% block hero_subtitle %}
+  A Splash of Excellence in Fitness and Recreation
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">A Splash of Excellence in Fitness and Recreation</h2>
+    <p class="section-text">
+      At Cadet College Kohat, we recognize the importance of aquatic fitness and recreation in the overall development of our cadets. Our Swimming Pool is a state-of-the-art facility designed not only for physical conditioning but also to foster discipline, teamwork, and mental clarity.
+    </p>
+
+
+    <h3 class="subheading">A State-of-the-Art Facility</h3>
+    <p class="section-text">
+      Our Swimming Pool is meticulously designed to offer an environment that supports both recreational swimming and intensive training. The pool’s design is suitable for cadets of all skill levels, providing them with the opportunity to improve their swimming techniques, stamina, and overall fitness.
+    </p>
+
+    <h3 class="subheading">Fitness, Health, and Wellbeing</h3>
+    <p class="section-text">
+      Swimming is one of the most comprehensive forms of exercise, engaging almost every muscle group while promoting cardiovascular health. Cadets benefit from regular swimming sessions that enhance their strength, endurance, and coordination.
+    </p>
+
+    <h3 class="subheading">Competitive Swimming</h3>
+    <p class="section-text">
+      For those who are passionate about competitive swimming, the Swimming Pool serves as a venue for regular competitions, helping cadets develop their skills in a structured and competitive environment. These competitions promote a healthy competitive spirit and teach cadets the values of perseverance and discipline.
+    </p>
+
+    <h3 class="subheading">Recreation and Relaxation</h3>
+    <p class="section-text">
+      Beyond training, the Swimming Pool also offers cadets a space for recreation and relaxation. Whether it's for a leisurely swim after a hard day’s work or a refreshing break, the pool serves as the perfect place to unwind and rejuvenate.
+    </p>
+
+    <h3 class="subheading">Features of the Swimming Pool</h3>
+    <ul class="sports-list">
+      <li>Fully Equipped Swimming Pool</li>
+      <li>Suitable for Competitive Swimming and Recreation</li>
+      <li>Health and Fitness Focused</li>
+      <li>Encourages Teamwork and Discipline</li>
+      <li>Facilities for All Skill Levels</li>
+      <li>Ideal for Physical Conditioning and Relaxation</li>
+    </ul>
+
+    <p class="section-text">
+      At Cadet College Kohat, we believe in providing cadets with diverse opportunities for growth. Our Swimming Pool plays a key role in developing their physical fitness, mental toughness, and overall well-being.
+    </p>
+
+    <!-- Gallery Section -->
+    <div class="house-card images-section" style="--house-accent-color: var(--brand-blue);">
+      <div class="carousel-container">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="sportsCarouselTrack">
+            <div class="carousel-slide active">
+              <img src="{% static 'media/about/facilities/pool/1.jpg' %}" alt="Cadet jumping into the pool" loading="lazy">
+              <div class="carousel-caption">A cadet diving into the swimming pool</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/pool/2.jpg' %}" alt="Cadets swimming" loading="lazy">
+              <div class="carousel-caption">Cadets enjoying a swimming session</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/pool/3.jpg' %}" alt="Swimming competition" loading="lazy">
+              <div class="carousel-caption">Inter-House Swimming Competition</div>
+            </div>
+          </div>
+
+          <!-- Navigation arrows -->
+          <button class="carousel-btn carousel-btn-prev" id="sportsPrevBtn" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="carousel-btn carousel-btn-next" id="sportsNextBtn" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="sportsCarouselDots">
+          <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+          <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+          <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

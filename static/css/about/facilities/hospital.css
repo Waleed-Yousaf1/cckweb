@@ -1,0 +1,77 @@
+/* Enhanced Card Styling */
+.team-card {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 2rem 0;
+}
+
+.team-member {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.team-member img {
+  width: 200px; /* Larger image size */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 4px solid var(--house-accent-color);
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--house-accent-color);
+  font-size: 1.5rem;
+}
+
+.position {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.qualifications {
+  padding-left: 1.5rem;
+}
+
+.qualifications li {
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.visit-card {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.visit-card img {
+  width: 300px;
+  border-radius: 8px;
+  object-fit: cover;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .team-member, .visit-card {
+    flex-direction: column;
+  }
+  .team-member img {
+    width: 150px;
+    height: 150px;
+  }
+  .visit-card img {
+    width: 100%;
+  }
+}

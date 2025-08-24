@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+{% static 'media/thumbs/about/about_us.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+About Page
+{% endblock %}
+
+{% block hero_subtitle %}
+Learn More About the College
+{% endblock %}
+
+{% block content %}
+<!-- About Us Main Content -->
+<section class="about-content-section">
+  <div class="container">
+
+    <!-- Introduction Section -->
+    <div class="about-intro animate-on-scroll" data-delay="0">
+      <h2>Building Tomorrow's Leaders</h2>
+      <p class="intro-description">
+        For decades, Cadet College Kohat has stood as a beacon of excellence in education, character
+        development, and leadership training. We are committed to nurturing young minds and shaping
+        future leaders who will serve our nation with honor, integrity, and distinction.
+      </p>
+
+      <!-- Statistics -->
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number" data-target="1965" data-suffix="">0</div>
+          <div class="stat-label">Established</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+          <div class="stat-label">Alumni</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="95" data-suffix="%">0</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sections -->
+    <div class="main-sections">
+
+      <!-- Mission and History Section -->
+      <div class="section-row animate-on-scroll" data-delay="200">
+        <div class="section-content left-content">
+          <h3>Mission And History</h3>
+        </div>
+        <div class="section-content right-content">
+          <p>Our History is a big part of our identity. Cadet College Kohat has a rich and vibrant history of more than 5 decades since its establishment.</p>
+          <a href="{% url 'mission_and_history' %}" class="learn-more-btn">
+            <span class="btn-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </span>
+            <span class="btn-text">Learn More</span>
+          </a>
+        </div>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Leadership and Staff Section -->
+      <div class="section-row animate-on-scroll" data-delay="400">
+        <div class="section-content left-content">
+          <p>Our History is a big part of our identity. Cadet College Kohat has a rich and vibrant history of more than 5 decades since its establishment.</p>
+          <a href="{% url 'leadership_staff_overview' %}" class="learn-more-btn">
+            <span class="btn-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </span>
+            <span class="btn-text">Learn More</span>
+          </a>
+        </div>
+        <div class="section-content right-content">
+          <h3>Leadership And Staff</h3>
+        </div>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Campus and Facilities Section -->
+      <div class="section-row animate-on-scroll" data-delay="600">
+        <div class="section-content left-content">
+          <h3>Campus And Facilities</h3>
+        </div>
+        <div class="section-content right-content">
+          <p>Our History is a big part of our identity. Cadet College Kohat has a rich and vibrant history of more than 5 decades since its establishment.</p>
+          <a href="{% url 'campus_facilities' %}" class="learn-more-btn">
+            <span class="btn-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </span>
+            <span class="btn-text">Learn More</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Values Section -->
+    <div class="core-values-section animate-on-scroll" data-delay="800">
+      <div class="values-header">
+        <h3>Our Core Values</h3>
+        <p>The principles that guide everything we do</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon honor">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h4>Honor</h4>
+          <p>Upholding the highest standards of integrity and moral courage in all endeavors.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon excellence">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h4>Excellence</h4>
+          <p>Striving for the highest quality in academics, character, and leadership development.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon service">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <h4>Service</h4>
+          <p>Dedicating ourselves to serving our nation and community with distinction.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon knowledge">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <h4>Knowledge</h4>
+          <p>Fostering a lifelong love of learning and intellectual curiosity in all our cadets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

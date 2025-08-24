@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Inter-House Results — Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/inter_house_results.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/inter_house_results.js' %}" defer></script>
+{% endblock %}
+
+{# Uses an existing image path from your Honour Roll page to avoid missing assets #}
+{% block hero_image %}{% static 'media/thumbs/general/honour_roll.jpg' %}{% endblock %}
+{% block hero_title %}Inter-House Results{% endblock %}
+{% block hero_subtitle %}Celebrating Excellence in Sports, Discipline, and Team Spirit{% endblock %}
+
+{% block content %}
+<main class="ihr-main" id="content">
+  <header class="ihr-header">
+    <nav class="ihr-quick-nav" aria-label="Section navigation">
+      <a href="#overview" class="ihr-chip">Overview</a>
+      <a href="#juniors" class="ihr-chip">Juniors</a>
+      <a href="#seniors" class="ihr-chip">Seniors</a>
+      <a href="#drill" class="ihr-chip">Drill Competition</a>
+      <a href="#highlights" class="ihr-chip">Highlights</a>
+    </nav>
+  </header>
+
+  <section id="overview" class="section fade-in">
+    <div class="container">
+      <h2 class="section-title">INTER HOUSE EXTRACURRICULAR ACTIVITIES</h2>
+      <p class="lead">
+        CCK provides a well-rounded educational experience, ensuring cadets excel not only in academics
+        but also in sports and extracurricular activities. Annual sports competitions are held every
+        <strong>April – May</strong>, allowing cadets to showcase their talents and team spirit.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" aria-label="Number of houses">6</span>
+          <span class="stat-label">Houses</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">4</span>
+          <span class="stat-label">Senior Sports</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2</span>
+          <span class="stat-label">Indoor Awards</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">1</span>
+          <span class="stat-label">Drill Champion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="juniors" class="section fade-in">
+    <div class="container">
+      <h3 class="subheading">🏆 Inter-House Sports Competitions (Juniors)</h3>
+
+      <div class="card stack">
+        <h4 class="card-title">🎲 Indoor Games (Juniors)</h4>
+        <div class="grid two">
+          <div class="info">
+            <div class="badge badge-gold" aria-label="Champion">Champion</div>
+            <p class="info-main">Section A</p>
+          </div>
+          <div class="info">
+            <div class="badge badge-silver" aria-label="Runner-up">Runner-up</div>
+            <p class="info-main">Section B</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="seniors" class="section fade-in">
+    <div class="container">
+      <h3 class="subheading">⚽ Inter-House Sports Competitions (Seniors)</h3>
+
+      <div class="sports-grid">
+        <article class="sport-card">
+          <div class="sport-icon" aria-hidden="true">⚽</div>
+          <h4 class="sport-name">Football</h4>
+          <div class="winner">
+            <span class="label">Winner:</span>
+            <span class="value badge badge-gold">A.H</span>
+          </div>
+        </article>
+
+        <article class="sport-card">
+          <div class="sport-icon" aria-hidden="true">🏀</div>
+          <h4 class="sport-name">Basketball</h4>
+          <div class="winner">
+            <span class="label">Winner:</span>
+            <span class="value badge badge-gold">R.H</span>
+          </div>
+        </article>
+
+        <article class="sport-card">
+          <div class="sport-icon" aria-hidden="true">🏑</div>
+          <h4 class="sport-name">Hockey</h4>
+          <div class="winner">
+            <span class="label">Winner:</span>
+            <span class="value badge badge-gold">I.H</span>
+          </div>
+        </article>
+
+        <article class="sport-card">
+          <div class="sport-icon" aria-hidden="true">🏏</div>
+          <h4 class="sport-name">Cricket</h4>
+          <div class="winner">
+            <span class="label">Winner:</span>
+            <span class="value badge badge-gold">K.H</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="note">
+        🏅 At the final matches, the Honorable Principal, Brig (Retd) Tufail Muhammad Khan,
+        awarded trophies to the winning houses and medals to the victorious cadets.
+      </p>
+    </div>
+  </section>
+
+  <section id="drill" class="section fade-in">
+    <div class="container">
+      <h3 class="subheading">INTER HOUSE DRILL COMPETITION</h3>
+
+      <div class="grid two">
+        <div class="card">
+          <h4 class="card-title">📅 Event Date</h4>
+          <p class="info-main">November 2024</p>
+          <p class="muted">All six houses participated and displayed excellent discipline, precision, and teamwork. Three esteemed Army Officers served as judges to evaluate the performances.</p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">🏆 Results</h4>
+          <ul class="list">
+            <li><strong>Champion House:</strong> <span class="badge badge-gold">Rustam House</span></li>
+            <li><strong>Best Drill Commander:</strong> Cadet Wajahat Haneef <span class="muted">(2022)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights" class="section fade-in">
+    <div class="container">
+      <h3 class="subheading">🏅 Card Highlights</h3>
+
+      <div class="highlights-grid">
+        <article class="highlight-card">
+          <div class="highlight-kicker">Inter-House Championship Trophy 2024</div>
+          <h4 class="highlight-title">🎖️ A.H Secures 1st Place</h4>
+          <p class="highlight-body">
+            A thrilling contest of skill, discipline, and teamwork culminated in A.H taking the
+            championship trophy. Congratulations to all cadets!
+          </p>
+        </article>
+
+        <article class="highlight-card">
+          <div class="highlight-kicker">Indoor Games Champions</div>
+          <h4 class="highlight-title">🥇 Champion: Section A · 🥈 Runner-up: Section B</h4>
+          <p class="highlight-body">
+            An intense battle of strategic thinking and sportsmanship saw Section A emerge victorious.
+          </p>
+        </article>
+
+        <article class="highlight-card">
+          <div class="highlight-kicker">Drill Competition Winners</div>
+          <h4 class="highlight-title">🏆 Rustam House Claims Victory!</h4>
+          <p class="highlight-body">
+            Exemplary precision and discipline led Rustam House to victory, with Cadet Wajahat Haneef
+            earning the title of Best Drill Commander.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-cta container fade-in">
+    <a href="#content" class="btn-outline" data-scroll-top>
+      Back to Top
+      <span class="sr-only">Return to the top of the page</span>
+    </a>
+  </div>
+</main>
+{% endblock %}

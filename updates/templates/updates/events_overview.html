@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Events - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/updates/events_overview.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/updates/events_overview.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/events/events_hero.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  College Events
+{% endblock %}
+
+{% block hero_subtitle %}
+  Discover upcoming events, activities, and important dates at Cadet College Kohat
+{% endblock %}
+
+{% block content %}
+
+<section class="events-section">
+  <div class="container">
+
+
+
+    <!-- Featured/Upcoming Events Section -->
+    {% if featured_events %}
+    <div class="featured-section">
+      <h2 class="section-title">
+        <span class="title-icon">⭐</span>
+        Featured Events
+      </h2>
+      <div class="featured-grid">
+        {% for event in featured_events %}
+        <article class="featured-event" data-event-id="{{ event.id }}" data-status="{{ event.status }}" data-date="{{ event.date|date:'Y-m-d' }}">
+          <div class="event-image">
+            {% if event.thumbnail %}
+              <img src="{{ event.thumbnail.url }}" alt="{{ event.title }}" loading="lazy">
+            {% else %}
+              <div class="placeholder-image">
+                <span class="placeholder-icon">📅</span>
+              </div>
+            {% endif %}
+            <div class="event-status-badge status-{{ event.status }}">
+              {{ event.get_status_display }}
+            </div>
+            <div class="event-date-overlay">
+              <div class="date-month">{{ event.date|date:"M" }}</div>
+              <div class="date-day">{{ event.date|date:"d" }}</div>
+            </div>
+          </div>
+
+          <div class="event-content">
+            <div class="event-meta">
+              <span class="event-name">{{ event.name }}</span>
+              <span class="event-full-date">{{ event.date|date:"l, F d, Y" }}</span>
+            </div>
+
+            <h3 class="event-title">
+              <a href="{% url 'updates:event_detail' event.slug %}">{{ event.title }}</a>
+            </h3>
+
+            {% if event.excerpt %}
+              <div class="event-excerpt">
+                {{ event.excerpt|striptags|truncatewords:20 }}
+              </div>
+            {% endif %}
+
+            <div class="event-actions">
+              <a href="{% url 'updates:event_detail' event.slug %}" class="btn-primary">
+                View Details
+                <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+        <!-- Events Header with Controls -->
+    <div class="events-header">
+      <div class="events-controls">
+        <div class="search-container">
+          <input type="text" id="eventSearch" placeholder="Search events..." class="search-input">
+          <button class="search-btn" type="button">
+            <span class="search-icon">🔍</span>
+          </button>
+        </div>
+
+        <div class="filter-container">
+          <select id="statusFilter" class="filter-select">
+            <option value="all">All Events</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Past Events</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+
+          <select id="dateFilter" class="filter-select">
+            <option value="all">All Dates</option>
+            <option value="this-week">This Week</option>
+            <option value="this-month">This Month</option>
+            <option value="next-month">Next Month</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="events-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="totalEvents">{{ events|length }}</span>
+          <span class="stat-label">Total Events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="upcomingCount">{{ upcoming_events|length }}</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="pastCount">{{ past_events|length }}</span>
+          <span class="stat-label">Past Events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="cancelledCount">{{ cancelled_events|length }}</span>
+          <span class="stat-label">Cancelled</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="quick-nav">
+      <button class="nav-btn active" data-filter="all">All Events</button>
+      <button class="nav-btn" data-filter="upcoming">Upcoming</button>
+      <button class="nav-btn" data-filter="past">Past Events</button>
+      <button class="nav-btn" data-filter="cancelled">Cancelled</button>
+    </div>
+
+
+    <!-- All Events Grid -->
+    <div class="events-grid-section">
+      <h2 class="section-title">
+        <span class="title-icon">📅</span>
+        {% if featured_events %}All Events{% else %}Upcoming Events{% endif %}
+      </h2>
+
+      <div class="events-grid" id="eventsGrid">
+        {% for event in events %}
+        <article class="event-card" data-event-id="{{ event.id }}" data-status="{{ event.status }}" data-date="{{ event.date|date:'Y-m-d' }}">
+          <div class="card-header">
+            <div class="event-date-card">
+              <div class="date-month">{{ event.date|date:"M" }}</div>
+              <div class="date-day">{{ event.date|date:"d" }}</div>
+              <div class="date-year">{{ event.date|date:"Y" }}</div>
+            </div>
+
+            <div class="event-status">
+              <span class="status-badge status-{{ event.status }}">
+                {{ event.get_status_display }}
+              </span>
+            </div>
+          </div>
+
+          <div class="event-image">
+            {% if event.thumbnail %}
+              <img src="{{ event.thumbnail.url }}" alt="{{ event.title }}" loading="lazy">
+            {% else %}
+              <div class="placeholder-image">
+                <span class="placeholder-icon">📅</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="event-content">
+            <div class="event-meta">
+              <span class="event-name">{{ event.name }}</span>
+              <span class="event-time">{{ event.date|date:"l" }}</span>
+            </div>
+
+            <h3 class="event-title">
+              <a href="{% url 'updates:event_detail' event.slug %}">{{ event.title }}</a>
+            </h3>
+
+            {% if event.excerpt %}
+              <div class="event-excerpt">
+                {{ event.excerpt|striptags|truncatewords:15 }}
+              </div>
+            {% endif %}
+
+            <div class="event-footer">
+              <a href="{% url 'updates:event_detail' event.slug %}" class="read-more-link">
+                Learn More
+                <span class="arrow">→</span>
+              </a>
+
+
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% if not events %}
+      <div class="no-events">
+        <div class="no-events-icon">📅</div>
+        <h3>No Events Found</h3>
+        <p>There are currently no events matching your criteria. Please check back later or adjust your filters.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Load More Section -->
+    {% if events|length > 12 %}
+    <div class="load-more-section">
+      <button class="load-more-btn" id="loadMoreBtn">
+        Load More Events
+        <span class="loading-spinner" style="display: none;">⏳</span>
+      </button>
+    </div>
+    {% endif %}
+
+    <!-- Events Calendar Widget -->
+    <div class="calendar-widget">
+      <h3>Event Calendar</h3>
+      <div class="mini-calendar" id="miniCalendar">
+        <!-- Calendar will be generated by JavaScript -->
+      </div>
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <span class="legend-dot upcoming"></span>
+          <span>Upcoming Events</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot past"></span>
+          <span>Past Events</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<div id="eventData"
+     data-total="{{ events|length }}"
+     data-upcoming="{{ upcoming_events|length }}"
+     data-past="{{ past_events|length }}"
+     data-cancelled="{{ cancelled_events|length }}"
+     style="display: none;">
+</div>
+
+{% endblock %}

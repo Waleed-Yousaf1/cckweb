@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Exam Results - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/academic/exam_results.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/academic/exam_results.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/academic/exam_results.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Academic Excellence
+{% endblock %}
+
+{% block hero_subtitle %}
+  Outstanding Results & Achievements
+{% endblock %}
+
+{% block content %}
+<div class="exam-results-container">
+  <!-- Header Section -->
+  <div class="results-header">
+    <div class="header-content">
+      <h1 class="main-title">Outstanding Academic Excellence at Cadet College Kohat</h1>
+      <p class="intro-text">
+        Cadet College Kohat has once again proven its commitment to quality education and grooming,
+        achieving remarkable results in the SSC and HSSC examinations of the Kohat Board. With the
+        continuous guidance, hard work, and dedication of both the faculty and cadets, the College
+        has once again excelled in the educational landscape.
+      </p>
+    </div>
+  </div>
+
+  <!-- Principal's Message Section -->
+  <div class="message-section">
+    <div class="message-card">
+      <div class="message-header">
+        <div class="message-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="message-title">Message from the Honourable Principal</h3>
+      </div>
+      <div class="message-content">
+        <p>
+          The Honourable Principal, <strong>Brig (Retd) Tufail Muhammad Khan SI(M)</strong>,
+          extended his heartfelt congratulations to the cadets, their families, and the faculty
+          for their outstanding performance. He expressed his pride in the College's continuous
+          achievement and encouraged everyone to maintain this high standard and strive for even
+          greater success in the future.
+        </p>
+        <p class="message-highlight">
+          The College's academic legacy continues to shine brightly, a true testament to the
+          tireless efforts and strong traditions upheld by Cadet College Kohat.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prize Ceremony Section -->
+  <div class="ceremony-section">
+    <div class="ceremony-card">
+      <div class="ceremony-header">
+        <h2 class="ceremony-title">Prize Awarding Ceremony</h2>
+        <p class="ceremony-subtitle">A Celebration of Success</p>
+      </div>
+      <div class="ceremony-content">
+        <p>
+          The top-performing cadets from both the SSC and HSSC examinations were honored in a
+          prize-awarding ceremony held by the BISE Kohat. This prestigious event celebrated the
+          remarkable achievements of the cadets and their unwavering dedication to academic excellence.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="results-section">
+    <div class="results-header-section">
+      <h2 class="results-main-title">SSC and HSSC Exam Results</h2>
+      <p class="results-year">Academic Year {{ year }}</p>
+    </div>
+
+    <div class="results-grid">
+      <!-- SSC Results Card -->
+      <div class="result-card" data-result-type="ssc">
+        <div class="result-card-header">
+          <div class="result-card-title">
+            <div class="result-icon ssc-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7L12 12L21 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 17L12 22L21 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 12L12 17L21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>SSC Results</h3>
+              <p>Secondary School Certificate</p>
+            </div>
+          </div>
+          <div class="result-toggle">
+            <svg class="toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div id="ssc-results" class="result-content">
+          <div class="result-data">
+            {{ ssc_html|safe }}
+          </div>
+        </div>
+      </div>
+
+      <!-- HSSC Results Card -->
+      <div class="result-card" data-result-type="hssc">
+        <div class="result-card-header">
+          <div class="result-card-title">
+            <div class="result-icon hssc-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 10V6C22 5.45 21.55 5 21 5H3C2.45 5 2 5.45 2 6V10C2 10.55 2.45 11 3 11H21C21.55 11 22 10.55 22 10Z" fill="currentColor"/>
+                <path d="M22 18V14C22 13.45 21.55 13 21 13H3C2.45 13 2 13.45 2 14V18C2 18.55 2.45 19 3 19H21C21.55 19 22 18.55 22 18Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <h3>HSSC Results</h3>
+              <p>Higher Secondary School Certificate</p>
+            </div>
+          </div>
+          <div class="result-toggle">
+            <svg class="toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div id="hssc-results" class="result-content">
+          <div class="result-data">
+            {{ hssc_html|safe }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

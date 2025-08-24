@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Leadership & Staff - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/leadership_and_staff.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Leadership & Staff
+{% endblock %}
+
+{% block hero_subtitle %}
+  Meet the people who lead, guide, and inspire our cadets every day — in classrooms, on the ground, and at the helm.
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/leadership.css' %}">
+
+<section class="staff-intro">
+  <h2>OUR PEOPLE - OUR STRENGTH</h2>
+  <p>At the heart of CCK is a passionate team — from faculty to military trainers, administrators to board members — all committed to guiding cadets through a transformative journey of growth and leadership.</p>
+</section>
+
+<div class="staff-card-grid">
+  <a href="{% url 'staff_type_list' staff_type='faculty' %}" class="staff-card">
+    <div class="staff-card-image" style="background-image: url('{% static 'media/about/staff/faculty.png' %}')"></div>
+    <div class="staff-card-overlay">
+      <h3>Faculty Staff</h3>
+      <p>Academic professionals responsible for teaching and learning.</p>
+    </div>
+  </a>
+
+  <a href="{% url 'staff_type_list' staff_type='military' %}" class="staff-card">
+    <div class="staff-card-image" style="background-image: url('{% static 'media/about/staff/military.png' %}')"></div>
+    <div class="staff-card-overlay">
+      <h3>Military Staff</h3>
+      <p>Personnel with military roles and responsibilities.</p>
+    </div>
+  </a>
+
+  <a href="{% url 'staff_type_list' staff_type='governors' %}" class="staff-card">
+    <div class="staff-card-image" style="background-image: url('{% static 'media/about/staff/bog.png' %}')"></div>
+    <div class="staff-card-overlay">
+      <h3>Board of Governors</h3>
+      <p>Decision-making and oversight leadership team.</p>
+    </div>
+  </a>
+
+  <a href="{% url 'staff_type_list' staff_type='admin' %}" class="staff-card">
+    <div class="staff-card-image" style="background-image: url('{% static 'media/about/staff/admin.png' %}')"></div>
+    <div class="staff-card-overlay">
+      <h3>Administrative Staff</h3>
+      <p>Staff responsible for operational and clerical functions.</p>
+    </div>
+  </a>
+</div>
+{% endblock %}

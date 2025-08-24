@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Board of Governors - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/leadership_and_staff.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Board of Governors
+{% endblock %}
+
+{% block hero_subtitle %}
+  Meet the Board of Governors that oversees the college.
+{% endblock %}
+
+
+{% block content %}
+
+<section class="governor-section" style="background-color: #F4F3F2;">
+  <div class="container">
+      <div class="governor-content">
+            <h2 class="section-title">Cadet College Kohat</h2>
+            <p class="section-description">
+              At the helm of Cadet College Kohat is a distinguished Board of Governors comprising civil and military leadership.
+              Their collective wisdom, strategic oversight, and unwavering commitment ensure the college remains a premier institution of excellence in academics, discipline, and leadership.
+            </p>
+
+            <div class="feature-image">
+              <img src="{% static 'media/about/staff/governors.png' %}" alt="Board of Governors">
+            </div>
+
+            <div class="divider-line"></div>
+
+
+            <div class="board-details">
+              <h4 class="sub-title">Patron-in-Chief</h4>
+              <h2>Chief Minister, Khyber Pakhtunkhwa</h2>
+              <p>As the Patron-in-Chief, the Chief Minister provides overall support and vision for the development of the college.</p>
+            </div>
+
+            <div class="board-members">
+              <h3 class="sub-title">Members of the Board</h3>
+            <div class="table-container">
+                <table class="committee-table">
+                    <thead>
+                        <tr>
+                            <th class="title-column">TITLE/RANK</th>
+                            <th class="designation-column">DESIGNATION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-even">
+                            <td class="title-cell">GOC 9 Division, Kohat</td>
+                            <td class="designation-cell">Chairman</td>
+                        </tr>
+                        <tr class="row-odd">
+                            <td class="title-cell">Base Commander, PAF Base, Kohat</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-even">
+                            <td class="title-cell">Director HRD, GHQ, Rawalpindi</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-odd">
+                            <td class="title-cell">Director of Naval Educational Services, NHQ, Islamabad</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-even">
+                            <td class="title-cell">Secretary Finance, Government of KPK, Peshawar</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-odd">
+                            <td class="title-cell">Secretary Schools & Literacy, NWFP</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-even">
+                            <td class="title-cell">Deputy Commissioner, Kohat</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                        <tr class="row-odd">
+                            <td class="title-cell">Principal, Cadet College Kohat</td>
+                            <td class="designation-cell">Secretary</td>
+                        </tr>
+                        <tr class="row-even">
+                            <td class="title-cell">Kohatian (Ex-Cadet Representative)</td>
+                            <td class="designation-cell">Member</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            </div>
+
+            <div class="recent-activity">
+            <div class="recent-activity-container">
+              <div class="activity-text">
+                <h3 class="sub-title">Recent Activity - BOG Meeting – 2022</h3>
+                <p>
+                  The Board convened in 2022 to discuss college affairs, strategic development plans, academic progress, and infrastructure improvements.
+                  Valuable insights were shared, reaffirming the college’s direction towards holistic cadet development.
+                </p>
+              </div>
+              <div class="activity-image">
+                    <img src="{% static 'media/about/staff/governors.png' %}" alt="BOG Meeting 2022">
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

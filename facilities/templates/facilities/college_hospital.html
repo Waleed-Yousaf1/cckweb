@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}College Hospital - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/about/facilities/hospital.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/hospital.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  College Hospital
+{% endblock %}
+
+{% block hero_subtitle %}
+  Comprehensive Healthcare at Your Service
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">Comprehensive Healthcare at Your Service</h2>
+    <p class="section-text">
+      At Cadet College Kohat, the well-being of our cadets is a top priority. Our College Hospital is a fully equipped, twenty-bedded facility designed to provide high-quality medical care to our students and staff. The hospital is under the expert supervision of Dr. Nouman Ajmal, Senior Medical Officer, along with his dedicated team of medical staff.
+    </p>
+
+    <div class="feature-image">
+      <img src="{% static 'media/about/facilities/hospital/hospital.jpg' %}" alt="College Hospital Facility">
+    </div>
+
+    <div class="divider-line"></div>
+
+    <h3 class="subheading">Expert Medical Care, Round-the-Clock</h3>
+    <p class="section-text">
+      The College Hospital offers a wide range of medical services, ensuring that all cadets receive the best possible care whenever needed. Our hospital is staffed with highly qualified professionals, and the medical team is available 24/7 to attend to any emergencies or health concerns that may arise.
+    </p>
+
+    <h3 class="subheading">State-of-the-Art Medical Equipment</h3>
+    <p class="section-text">
+      Equipped with modern medical instruments and technologies, the College Hospital ensures that cadets have access to reliable diagnostic tools, treatment, and care. For emergencies requiring specialized care, the hospital is also supported by its own ambulance to transport cadets to C.M.H Kohat.
+    </p>
+
+    <!-- Enhanced Medical Team Card -->
+    <div class="house-card" style="--house-accent-color: var(--brand-yellow);">
+      <h3 class="subheading">Meet Our Medical Team</h3>
+      <div class="team-card">
+        <div class="team-member">
+          <img src="{% static 'media/about/facilities/hospital/dr_nouman.jpg' %}" alt="Dr. Nouman Ajmal" loading="lazy">
+          <div class="member-info">
+            <h4>Dr. Nouman Ajmal</h4>
+            <p class="position">Senior Medical Officer</p>
+            <ul class="qualifications">
+              <li>MBBS, Khyber Medical College Peshawar (2016)</li>
+              <li>Certificate in Public Policy, University of Massachusetts USA (2016)</li>
+              <li>Certificate in Family Medicine, Lahore (2022)</li>
+              <li>Ex-Disease Surveillance Officer, WHO</li>
+              <li>Ex-Project Officer COVID-19, Médecins Du Monde, France</li>
+              <li>Ex-Medical Officer, CMH Kohat</li>
+            </ul>
+          </div>
+        </div>
+        <p class="section-text" style="margin-top: 1.5rem; font-size: 1.05rem;">
+          Assisted by Mr. Sabir Nawaz and Mr. Wali Rahman, the medical team is always prepared to handle any health-related situations, ensuring that cadets receive quick and efficient care.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subheading">Comprehensive Health Services</h3>
+    <ul class="sports-list">
+      <li>Emergency Care</li>
+      <li>Routine Health Checkups</li>
+      <li>First-Aid Services</li>
+      <li>Medication and Treatment</li>
+      <li>Specialist Referrals</li>
+      <li>Ambulance Services</li>
+    </ul>
+
+    <!-- Leadership Visit Card -->
+    <div class="house-card" style="--house-accent-color: var(--brand-blue); margin: 2rem 0;">
+      <h3 class="subheading">A Visit from Leadership</h3>
+      <div class="visit-card">
+        <img src="{% static 'media/about/facilities/hospital/leadership_visit.jpg' %}" alt="Maj. Gen. Muhammad Ahsan Khattak visiting" loading="lazy">
+        <div class="visit-info">
+          <p class="section-text">
+            In recognition of the high standard of healthcare provided by the hospital, Maj. Gen. Muhammad Ahsan Khattak, GOC 9 DIV Kohat, visited the College Hospital to acknowledge the medical team’s unwavering commitment to cadet health and safety.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <p class="section-text">
+      At Cadet College Kohat, we understand that a healthy cadet is a productive cadet. With our College Hospital, cadets can rest assured that they are in safe hands, ready to excel in their academic and extracurricular activities without compromising their health.
+    </p>
+
+  </div>
+</section>
+
+{% endblock %}

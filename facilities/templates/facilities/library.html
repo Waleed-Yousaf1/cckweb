@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Library - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/library.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  The College Library
+{% endblock %}
+
+{% block hero_subtitle %}
+  The Epicenter of Knowledge
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">A Gateway to Knowledge and Modern Learning</h2>
+    <p class="section-text">
+        At <strong>Cadet College Kohat</strong>, we understand the importance of knowledge in shaping the future. Our <strong>Digital Library</strong> is an essential part of the academic ecosystem, offering cadets access to an expansive collection of resources to enhance their learning experience.
+    </p>
+
+    <div class="feature-image">
+      <img src="{% static 'media/about/facilities/library-2.jpg' %}" alt="Gymnasium">
+    </div>
+
+    <div class="divider-line"></div>
+
+
+    <h3 class="subheading">A Rich Collection of Books</h3>
+    <p class="section-text">
+        The library is home to over <strong>20,000 books</strong>, catering to a wide variety of subjects, including Islamic Studies, Reference Materials, Computer Science, History, Science, and Arts. With this extensive collection, cadets can explore different fields, broaden their knowledge, and delve into academic subjects with depth.
+    </p>
+
+    <h3 class="subheading">Periodicals and Journals</h3>
+    <p class="section-text">
+        In addition to books, the library subscribes to <strong>both national and international magazines, journals,
+        digests</strong>, and <strong>newspapers</strong> in <strong>English and Urdu</strong>. These periodicals are crucial for keeping cadets updated with the latest developments in various fields while also improving their language and comprehension skills.
+    </p>
+
+    <h3 class="subheading">Digital Learning Corner</h3>
+    <p class="section-text">
+      Our Digital Library is equipped with the latest technology to introduce cadets to modern learning techniques. Featuring:
+    </p>
+    <ul class="sports-list">
+      <li><strong>Four computers</strong> with internet access</li>
+      <li>A <strong>scanner</strong> and <strong>printer</strong></li>
+      <li>Access to global <strong>universities</strong> and <strong>international</strong> libraries</li>
+    </ul>
+    <p class="section-text">
+      Cadets can explore <strong>e-books, research databases</strong>, and <strong>digital archives</strong>, enhancing their academic and professional knowledge.
+    </p>
+
+    <div class="yellow-card">
+      <blockquote>
+        "Our Digital Library not only enriches cadets with information but also introduces them to cutting-edge learning tools, preparing them for the challenges of the modern world."
+      </blockquote>
+    </div>
+
+    <h3 class="subheading">Audio-Visual Room</h3>
+    <p class="section-text">
+        The library also houses an <strong>Audio-Visual Room</strong>, equipped with modern <strong>multimedia projectors, LCDs</strong>, and <strong>sound systems</strong>. This space is ideal for screenings of <strong>educational films</strong>, documentaries, and interactive learning sessions, ensuring that cadets experience education in diverse formats.
+    </p>
+
+    <h3 class="subheading">Our Dedicated Library Team</h3>
+    <p class="section-text">
+      The library is supervised by a qualified <strong>Librarian, Mr. Haider Ali</strong>, and supported by <strong>Library Assistant Mr. Fayaz Khan</strong>, ensuring that all services run smoothly and that cadets receive the support they need in their academic journeys.
+    </p>
+
+
+
+
+  </div>
+</section>
+{% endblock %}

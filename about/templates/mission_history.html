@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mission & History - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+{% static 'media/thumbs/about/mission_history.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+Mission & History
+{% endblock %}
+
+{% block hero_subtitle %}
+Our Legacy of Excellence Since 1964
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/about/mission-history.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Mission & History Main Content -->
+<section class="mission-history-section">
+  <div class="container">
+
+    <!-- Our Legacy Section -->
+    <div class="legacy-section animate-from-bottom" data-delay="0">
+      <div class="section-header">
+        <div class="header-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h2>Our Legacy</h2>
+      </div>
+
+      <div class="legacy-content">
+        <div class="legacy-text">
+          <p class="lead-paragraph">
+            Cadet College Kohat (CCK) was established in 1964 to honor the military services of the people in the region. The vision for the college was conceived by <strong>Mr. Fateh Khan Bandial</strong>, the then Deputy Commissioner of Kohat, who proposed the idea of creating an institution dedicated to producing disciplined, well-educated cadets with strong leadership potential.
+          </p>
+
+          <p>
+            His request was supported by <strong>Malik Amir Mohammad Khan</strong>, the then Governor of West Pakistan, who authorized the establishment of the college.
+          </p>
+
+          <div class="milestone-highlight">
+            <div class="milestone-date">
+              <span class="date-day">19</span>
+              <span class="date-month">April</span>
+              <span class="date-year">1964</span>
+            </div>
+            <div class="milestone-content">
+              <h4>Foundation Stone Laid</h4>
+              <p>Malik Amir Mohammad Khan laid the foundation stone of CCK on 144 acres of land, setting the stage for a pioneering educational institution.</p>
+            </div>
+          </div>
+
+          <p>
+            The first batch of <strong>58 cadets</strong> began their academic journey in April 1965, with Jinnah House being the first residential house. The vision of a nurturing educational environment was brought to life by the Founder Principal, <strong>Lt Col Faizullah Khattak (Retd)</strong>, whose leadership set the foundation for CCK's long-standing reputation for excellence.
+          </p>
+
+          <div class="cta-box">
+            <p><strong>Take the first step toward becoming a part of an esteemed institution committed to excellence, leadership, and character-building.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legacy-image animate-from-bottom" data-delay="150">
+        <img src="{% static 'media/about/mission_and_history/history.jpg' %}" alt="Historical photo of Cadet College Kohat" class="responsive-image">
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section animate-from-left" data-delay="200">
+      <h3>Key Milestones</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>1964</span>
+          </div>
+          <div class="timeline-content">
+            <h4>College Established</h4>
+            <p>Foundation stone laid by Malik Amir Mohammad Khan on 144 acres of land</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>1965</span>
+          </div>
+          <div class="timeline-content">
+            <h4>First Batch</h4>
+            <p>58 cadets began their journey with Jinnah House as the first residential house</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <span>1965</span>
+          </div>
+          <div class="timeline-content">
+            <h4>Founder Principal</h4>
+            <p>Lt Col Faizullah Khattak (Retd) established the foundation for excellence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Mission Section -->
+    <div class="mission-section animate-from-right" data-delay="400">
+      <div class="section-header">
+        <div class="header-icon mission-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h2>Our Mission</h2>
+      </div>
+
+      <div class="mission-content">
+        <p class="lead-paragraph">
+          The mission of Cadet College Kohat is to provide an exceptional standard of education that is accessible to all segments of society on a merit-based and competitive foundation.
+        </p>
+
+        <p>
+          At CCK, we firmly believe that education is more than just classroom learning; it encompasses personal development, teamwork, discipline, and the cultivation of leadership qualities.
+        </p>
+
+        <div class="mission-pillars">
+          <div class="pillar">
+            <div class="pillar-icon academics">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h4>Academics</h4>
+            <p>Exceptional educational standards with merit-based foundation</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon activities">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <h4>Extracurricular Activities</h4>
+            <p>Comprehensive development through diverse activities and sports</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon character">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h4>Character Building</h4>
+            <p>Discipline and values that shape future leaders</p>
+          </div>
+        </div>
+
+        <div class="mission-statement">
+          <p>
+            We strive to maintain a balance between academics, extracurricular activities, and character building to ensure our cadets are well-rounded individuals. From the classroom to the playground, from academic excellence to leadership roles, we prepare our cadets to face the challenges of tomorrow with confidence and integrity.
+          </p>
+
+          <p>
+            Our unique approach emphasizes the holistic development of each cadet, equipping them with the skills, values, and knowledge necessary to become effective leaders and responsible citizens. The college fosters an environment where young minds are encouraged to explore their potential, develop their talents, and grow into strong, disciplined leaders for the future.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Excellence Section -->
+    <div class="excellence-section animate-from-left" data-delay="600">
+      <div class="section-header">
+        <div class="header-icon excellence-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+          </svg>
+        </div>
+        <h2>A Tradition of Excellence</h2>
+      </div>
+
+      <div class="excellence-content">
+        <p>
+          CCK's commitment to producing well-rounded individuals is reflected in the ongoing success of our cadets in various fields, including academics, sports, and leadership. With the support of dedicated faculty and expert coaches, CCK cadets participate in numerous activities that cultivate teamwork, resilience, and leadership.
+        </p>
+
+        <p>
+          Our focus on discipline and character-building ensures that cadets are equipped with the right mindset and values to succeed in any field they choose to pursue.
+        </p>
+
+        <div class="excellence-stats">
+          <div class="stat-card">
+            <div class="stat-number">60+</div>
+            <div class="stat-label">Years of Excellence</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5000+</div>
+            <div class="stat-label">Successful Alumni</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">144</div>
+            <div class="stat-label">Acres Campus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<!-- CAROUSEL SECTION -->
+    <section class="animate-from-left" style="background-color: transparent;">
+        <div class="container">
+            <div class="carousel">
+                <!-- Hidden radio inputs for slide control -->
+                <input type="radio" name="carousel" id="slide-1" checked>
+                <input type="radio" name="carousel" id="slide-2">
+                <input type="radio" name="carousel" id="slide-3">
+
+                <!-- Slides container -->
+                <div class="carousel__slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel__slide">
+                        <figure>
+                            <div class="image-container">
+                                <img src="{% static 'media/about/mission_and_history/history1.jpg'%}" alt="History Picture 1">
+                            </div>
+                            <figcaption>
+                                <div class="title">Opening Ceremony</div>
+                                <div class="description">The Red Ribbon cut by Malik Amir Muhammad Khan.</div>
+                                <span class="credit">Year: 1965</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel__slide">
+                        <figure>
+                            <div class="image-container">
+                                <img src="{% static 'media/about/mission_and_history/history2.jpg'%}" alt="History Picture 2">
+                            </div>
+                            <figcaption>
+                                <div class="title">Parents' Day</div>
+                                <div class="description">First Parents' Day.</div>
+                                <span class="credit">Year: 1965</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel__slide">
+                        <figure>
+                            <div class="image-container">
+                                <img src="{% static 'media/about/mission_and_history/history3.jpg'%}" alt="History Picture 3">
+                            </div>
+                            <figcaption>
+                                <div class="title">Foundation Block</div>
+                                <div class="description">Foundation Block was first laid by Malik Amir Muhammad Khan.</div>
+                                <span class="credit">Year: 1964</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Thumbnails -->
+                <ul class="carousel__thumbnails">
+                    <li>
+                        <label for="slide-1">
+                            <img src="{% static 'media/about/mission_and_history/history1.jpg'%}" alt="History Picture 1">
+                        </label>
+                    </li>
+                    <li>
+                        <label for="slide-2">
+                            <img src="{% static 'media/about/mission_and_history/history2.jpg'%}" alt="History Picture 2">
+                        </label>
+                    </li>
+                    <li>
+                        <label for="slide-3">
+                            <img src="{% static 'media/about/mission_and_history/history3.jpg'%}" alt="History Picture 3">
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Join Us Section -->
+    <div class="join-section animate-from-bottom" data-delay="800">
+      <div class="join-content">
+        <div class="join-icon">
+            <i class="fa fa-users"></i>
+        </div>
+        <h2>Join Us</h2>
+        <p class="join-description">
+          At Cadet College Kohat, we are not just shaping students; we are shaping the future leaders of Pakistan. We invite you to be part of our legacy of excellence, discipline, and leadership.
+        </p>
+        <p class="join-cta">
+          <strong>Enroll today and embark on a journey that will prepare you for the challenges and opportunities of tomorrow.</strong>
+        </p>
+        <div class="join-buttons">
+          <a href="{% url 'admissions_process' %}" class="primary-btn">
+            <span class="btn-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </span>
+            Apply Now
+          </a>
+          <a href="{% url 'resources:contact_us' %}" class="secondary-btn">
+            <span class="btn-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </span>
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

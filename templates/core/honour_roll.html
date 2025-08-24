@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Honour Roll - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/honour_roll.css' %}">
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+  <script src="{% static 'js/honour_roll.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/general/honour_roll.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Honour Roll
+{% endblock %}
+
+{% block hero_subtitle %}
+  Acheivements for the Different Houses
+{% endblock %}
+
+{% block content %}
+
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">Honour Roll: {{honour_roll.year}}</h2>
+
+
+    <div class="table-container animate-fade-in">
+          <table class="honor-roll-table">
+            <thead>
+              <tr>
+                <th class="category-column">Category</th>
+                <th class="house-column">JH</th>
+                <th class="house-column">KH</th>
+                <th class="house-column">IH</th>
+                <th class="house-column">AH</th>
+                <th class="house-column">MH</th>
+                <th class="house-column">RH</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in entries %}
+              <tr class="{% cycle 'row-odd' 'row-even' %}">
+                <td class="category-cell">{{ entry.category|title }}</td>
+                <td class="position-cell">{{ entry.jh_position }}</td>
+                <td class="position-cell">{{ entry.kh_position }}</td>
+                <td class="position-cell">{{ entry.ih_position }}</td>
+                <td class="position-cell">{{ entry.ah_position }}</td>
+                <td class="position-cell">{{ entry.mh_position }}</td>
+                <td class="position-cell">{{ entry.rh_position }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+
+
+
+    {% if positions %}
+      <div class="positions-card">
+        <!-- Column 1: Text content -->
+        <div class="card-content">
+          <h3 class="subheading">House Positions</h3>
+          <ul class="sports-list">
+            <li><strong>First Position:</strong> {{ positions.first_position|title }} House</li>
+            <li><strong>Second Position:</strong> {{ positions.second_position|title }} House</li>
+            <li><strong>Third Position:</strong> {{ positions.third_position|title }} House</li>
+            <li><strong>Fourth Position:</strong> {{ positions.fourth_position|title }} House</li>
+            <li><strong>Fifth Position:</strong> {{ positions.fifth_position|title }} House</li>
+            <li><strong>Sixth Position:</strong> {{ positions.sixth_position|title }} House</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Champion image -->
+        {% if champion_image %}
+          <div class="card-image animate-fade-in">
+            <img
+              src="{{ champion_image.url }}"
+              alt="{{ positions.first_position|title }} Champion"
+              loading="lazy"
+            />
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+
+
+  </div>
+
+
+
+
+</section>
+
+{% endblock %}

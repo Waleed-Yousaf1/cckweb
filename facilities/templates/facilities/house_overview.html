@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Houses - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+{% static 'media/thumbs/about/houses_overview.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+Cadets' Houses
+{% endblock %}
+
+{% block hero_subtitle %}
+A Second Home
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/about/facilities/houses_overview.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="houses-overview-container">
+
+  <h1 class="overview-title">Where Legacy Meets Leadership</h1>
+
+  <p class="overview-intro">
+    At Cadet College Kohat, the House system lies at the heart of cadet life — fostering discipline, leadership, camaraderie, and healthy competition.
+    The College features seven vibrant Boarding Houses, including a Junior House dedicated exclusively to 8th Class cadets.
+    Each House is named after a towering figure in Pakistan’s history, proudly carrying a unique color, motto, and now,
+    a beautifully crafted House emblem that symbolizes its values.
+  </p>
+
+  <h2 class="section-heading">Identity and Emblems</h2>
+
+  <p class="overview-paragraph">
+    The iconic House flags were once simple colored banners. But under the current Principal’s visionary leadership,
+    each House was given a personalized insignia — designed in the heraldic tradition. These badges feature:
+  </p>
+
+  <ul class="emblems-list">
+    <li>A black escutcheon with gold lining</li>
+    <li>A central Torch, symbolizing enlightenment and knowledge</li>
+    <li>A distinct House emblem in the House’s designated color</li>
+  </ul>
+
+  <div class="yellow-card">
+    <blockquote>
+      "From Darkness unto Light"
+      <br>
+      <small>(A verse from the Holy Quran)</small>
+    </blockquote>
+  </div>
+
+  <h2 class="section-heading">The Seven Houses of CCK</h2>
+
+  <p class="overview-paragraph">
+    The Boarding Houses form a semicircle around the Academic Block, creating a sense of unity and structure.
+    Each House is home to up to 90 cadets, complete with:
+  </p>
+
+  <ul class="emblems-list">
+    <li>Spacious dormitories (10 small, 2 large per House)</li>
+    <li>Personal study setup (cupboard, chair, table, bookshelf)</li>
+    <li>6 single rooms for senior appointments (student leaders)</li>
+    <li>A Housemaster (faculty member) overseeing discipline and welfare</li>
+  </ul>
+
+  <h2 class="houses-heading">Explore the Houses</h2>
+
+  <div class="houses-list">
+    {% for house in houses %}
+      <a href="{% url 'house_detail' house_slug=house.name %}" class="house-card" style="background-color: {{ house.color }}; box-shadow: 0 0 10px {{ house.color }}50;">
+        <div class="house-card-image" style="background-image: url('{{ house.logo.url }}');"></div>
+        <div class="house-card-overlay">
+          <h3 class="house-card-name">{{house.name}}</h3>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

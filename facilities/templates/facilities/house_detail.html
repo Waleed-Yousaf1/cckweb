@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{house.name}} - Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+    {% with "media/thumbs/about/houses/"|add:house.name|add:".jpg" as hero_img %}
+        {% static hero_img as hero_url %}
+        {{ hero_url }}
+    {% endwith %}
+{% endblock %}
+
+{% block hero_title %}{{house.name}} House{% endblock %}
+{% block hero_subtitle %}{{house.motto|safe}}{% endblock %}
+
+{% block extra_head %}
+    <style>
+        :root {
+            --house-accent-color: {{ house.color }};
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="house-details-container">
+  <div class="house-header">
+    {% if house.logo %}
+      <img src="{{ house.logo.url }}" alt="{{ house.name }} House Logo" class="house-logo">
+    {% endif %}
+    <h1 class="house-title" style="color: {{house.color}}">{{ house.name }} House</h1>
+  </div>
+
+  <div class="house-card intro-section">
+    <h3>Introduction</h3>
+    <p>{{ house.introduction|safe }}</p>
+    {% if house.intro_image %}
+      <img src="{{ house.intro_image.url }}" alt="Intro Image" class="intro-image">
+    {% endif %}
+  </div>
+
+  <div class="house-card motto-section">
+    <h3>Motto</h3>
+    <p>{{house.motto_description|safe}}</p>
+  </div>
+
+  <div class="house-card color-section">
+    <h3>House Color</h3>
+    <p><span class="house-color-swatch" style="background-color: {{ house.color }};"></span> {{ house.color_description|safe }}</p>
+  </div>
+
+  <div class="house-card achievements-section">
+    <h3>Achievements</h3>
+    <div class="table-container">
+      <table class="committee-table">
+        <thead>
+          <tr>
+            <th class="title-column">Category</th>
+            <th class="designation-column">Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-even">
+            <td class="title-cell">Academic</td>
+            <td class="designation-cell">{{ house.academic }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-odd">
+            <td class="title-cell">Co-Curriculum</td>
+            <td class="designation-cell">{{ house.co_curriculum }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-even">
+            <td class="title-cell">Extra-Curriculum</td>
+            <td class="designation-cell">{{ house.extra_curriculum }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-odd">
+            <td class="title-cell">Administration</td>
+            <td class="designation-cell">{{ house.administration }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-even">
+            <td class="title-cell">Discipline</td>
+            <td class="designation-cell">{{ house.discipline }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-odd">
+            <td class="title-cell">Drill Competition</td>
+            <td class="designation-cell">{{ house.drill_competition }}<sup>th</sup></td>
+          </tr>
+          <tr class="row-even">
+            <td class="title-cell"><strong>Overall Position</strong></td>
+            <td class="designation-cell">{{ house.overall_position }}<sup>th</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="staff-section">
+    <h3>Staff</h3>
+    <div class="staff-list-grid">
+      {% if house.master %}
+        <div class="staff-member-card">
+          {% if house.master.picture %}
+          <div class="member-photo">
+            <img src="{{ house.master.picture.url }}" alt="{{ house.master.name }}">
+          {% endif %}
+          </div>
+
+          <div class="member-info">
+            <h4><a href="{% url 'staff_detail' staff_type=house.master.staff_type pk=house.master.pk %}">{{ house.master.name }}</a></h4>
+            <p>House Master</p>
+          </div>
+        </div>
+      {% endif %}
+      {% if house.tutor %}
+        <div class="staff-member-card">
+          {% if house.tutor.picture %}
+          <div class="member-photo">
+            <img src="{{ house.tutor.picture.url }}" alt="{{ house.tutor.name }}">
+          {% endif %}
+          </div>
+
+          <div class="member-info">
+            <h4><a href="{% url 'staff_detail' staff_type=house.tutor.staff_type pk=house.tutor.pk %}">{{ house.tutor.name }}</a></h4>
+            <p>House Tutor</p>
+          </div>
+        </div>
+      {% endif %}
+      {% if house.nco %}
+        <div class="staff-member-card">
+          {% if house.nco.picture %}
+          <div class="member-photo">
+            <img src="{{ house.nco.picture.url }}" alt="{{ house.nco.name }}">
+          {% endif %}
+          </div>
+
+          <div class="member-info">
+            <h4><a href="{% url 'staff_detail' staff_type=house.nco.staff_type pk=house.nco.pk %}" style="">
+              {{ house.nco.name }}
+            </a></h4>
+            <p>House NCO</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Images Section -->
+  <div class="house-card images-section">
+    <h3>House Images</h3>
+    {% if house.carousel_images.all %}
+      <div class="carousel-container">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="carouselTrack">
+            {% for img in house.carousel_images.all %}
+              <div class="carousel-slide {% if forloop.first %}active{% endif %}">
+                <img src="{{ img.image.url }}" alt="{{ img.caption }}" loading="lazy">
+                {% if img.caption %}
+                  <div class="carousel-caption">{{ img.caption|striptags }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Navigation arrows -->
+          <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots indicator -->
+        <div class="carousel-dots" id="carouselDots">
+          {% for img in house.carousel_images.all %}
+            <button class="carousel-dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}" aria-label="Go to slide {{ forloop.counter }}"></button>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+
+</div>
+{% endblock %}

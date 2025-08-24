@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ staff_type|title }} – Cadet College Kohat{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/about/staff/hero/'|add:staff_type|add:'.jpg' %}
+{% endblock %}
+
+{% block hero_title %}{{ staff_type|title }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/staff_list.css' %}">
+
+<section class="staff-list-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ staff_type|title }}</h2>
+    </div>
+
+    {% if is_faculty %}
+      {% for subject, members_in_subject in grouped_members.items %}
+        <h3 class="subject-heading">{{ subject }}</h3>
+        <div class="staff-list-grid">
+          {% for member in members_in_subject %}
+          <a href="{% url 'staff_detail' staff_type=member.staff_type pk=member.pk %}" class="staff-member-card">
+            <div class="member-photo">
+              {% if member.picture %}
+                <img src="{{ member.picture.url }}" alt="{{ member.name }}">
+              {% else %}
+                <div class="no-photo">No Image</div>
+              {% endif %}
+            </div>
+            <div class="member-info">
+              <h3>{{ member.name }}</h3>
+              <p class="position">{{ member.position }}</p>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="staff-list-grid">
+        {% for member in members %}
+        <a href="{% url 'staff_detail' staff_type=member.staff_type pk=member.pk %}" class="staff-member-card">
+          <div class="member-photo">
+            {% if member.picture %}
+              <img src="{{ member.picture.url }}" alt="{{ member.name }}">
+            {% else %}
+              <div class="no-photo">No Image</div>
+            {% endif %}
+          </div>
+          <div class="member-info">
+            <h3>{{ member.name }}</h3>
+            <p class="position">{{ member.position }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

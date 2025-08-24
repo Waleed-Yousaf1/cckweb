@@ -1,0 +1,449 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Development Projects - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/development_projects.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="{% static 'js/development_projects.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/general/development.jpeg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Development Projects
+{% endblock %}
+
+{% block hero_subtitle %}
+  Building Excellence Through Continuous Innovation
+{% endblock %}
+
+{% block content %}
+<section class="development-section">
+  <div class="container">
+    <!-- Header Section -->
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">Construction and Renovation Projects 2025</h2>
+      <p class="section-subtitle">Transforming our campus with state-of-the-art facilities and infrastructure improvements</p>
+      <div class="progress-stats">
+        <div class="stat-item-dev">
+          <span class="stat-number-dev">12</span>
+          <span class="stat-label-dev">Active Projects</span>
+        </div>
+        <div class="stat-item-dev">
+          <span class="stat-number-dev">247.5</span>
+          <span class="stat-label-dev">KW Solar Capacity</span>
+        </div>
+        <div class="stat-item-dev">
+          <span class="stat-number-dev">2025</span>
+          <span class="stat-label-dev">Target Year</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <!-- Infrastructure Projects -->
+      <div class="project-category" data-aos="fade-up" data-aos-delay="100">
+        <div class="category-header">
+          <div class="category-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l8-4v18"/>
+              <path d="M19 21V11l-6-4"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Infrastructure Development</h3>
+        </div>
+
+        <div class="projects-list">
+          <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-header">
+              <h4 class="project-title">Parents and Visitors Parlour</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Construction of new Parents and Visitors Parlour near Swimming Pool to enhance visitor experience and provide comfortable meeting spaces.</p>
+            <div class="project-meta">
+              <span class="project-location">📍 Near Swimming Pool</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="project-header">
+              <h4 class="project-title">Tennis Court Construction</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Construction of new Tennis Court opposite to Junior House to expand sports facilities.</p>
+            <div class="project-meta">
+              <span class="project-timeline">📅 Sep 20, 2024 - Jan 22, 2025</span>
+              <span class="project-location">📍 Opposite Junior House</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="project-header">
+              <h4 class="project-title">Parents Car Park & Security</h4>
+              <span class="project-status status-in-progress">In Progress</span>
+            </div>
+            <p class="project-description">Construction of dedicated Parents Car Park and Security Room near Gate No. 1 for improved access and security.</p>
+            <div class="project-meta">
+              <span class="project-location">📍 Gate No. 1 (Left Side)</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="project-header">
+              <h4 class="project-title">Boundary Wall Construction</h4>
+              <span class="project-status status-in-progress">In Progress</span>
+            </div>
+            <p class="project-description">Construction of Boundary Wall around College Agriculture Land adjacent to HBL Road side for enhanced security.</p>
+            <div class="project-meta">
+              <span class="project-location">📍 Agriculture Land - HBL Road</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technology & Energy Projects -->
+      <div class="project-category" data-aos="fade-up" data-aos-delay="400">
+        <div class="category-header">
+          <div class="category-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Technology & Energy</h3>
+        </div>
+
+        <div class="projects-list">
+          <div class="project-card featured-project" data-aos="fade-up" data-aos-delay="450">
+            <div class="project-header">
+              <h4 class="project-title">Solar Plant Installation</h4>
+              <span class="project-status status-in-progress">In Progress</span>
+            </div>
+            <p class="project-description">Installation of comprehensive Solar Plant system across campus for sustainable energy.</p>
+            <div class="project-specs">
+              <div class="spec-item">
+                <span class="spec-label">Solar Panels:</span>
+                <span class="spec-value">428 units</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Panel Capacity:</span>
+                <span class="spec-value">550 watts each</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Total Capacity:</span>
+                <span class="spec-value">247.5 KW</span>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="project-impact">🌱 Sustainable Energy Initiative</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="project-header">
+              <h4 class="project-title">CCTV Control Room</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Construction and Renovation of CCTV Cameras Control Room near Staff Room for enhanced security monitoring.</p>
+            <div class="project-meta">
+              <span class="project-location">📍 Near Staff Room</span>
+              <span class="project-impact">🔒 Security Enhancement</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Healthcare & Wellness Projects -->
+      <div class="project-category" data-aos="fade-up" data-aos-delay="550">
+        <div class="category-header">
+          <div class="category-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Healthcare & Wellness</h3>
+        </div>
+
+        <div class="projects-list">
+          <div class="project-card featured-project" data-aos="fade-up" data-aos-delay="600">
+            <div class="project-header">
+              <h4 class="project-title">Hospital Facilities Upgrade</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Comprehensive hospital renovation and upgrade with state-of-the-art medical facilities under the guidance of Honourable Principal, Brig (Retd) Tufail Muhammad Khan.</p>
+
+            <div class="hospital-features">
+              <h5 class="features-title">Emergency Cardiac Room Equipment:</h5>
+              <div class="equipment-grid">
+                <span class="equipment-item">ECG Machine</span>
+                <span class="equipment-item">Cardiac Monitor</span>
+                <span class="equipment-item">Oxygen Supply</span>
+                <span class="equipment-item">Suction Machine</span>
+                <span class="equipment-item">Emergency Trolley</span>
+                <span class="equipment-item">AED Device</span>
+                <span class="equipment-item">Nebulizer</span>
+              </div>
+            </div>
+
+            <div class="project-meta">
+              <span class="project-impact">🏥 Healthcare Excellence</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="650">
+            <div class="project-header">
+              <h4 class="project-title">Hospital Management System</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Implementation of comprehensive Hospital Management System for treatment (HMS-CCK) to streamline healthcare services.</p>
+            <div class="project-meta">
+              <span class="project-impact">💻 Digital Healthcare</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campus Enhancement Projects -->
+      <div class="project-category" data-aos="fade-up" data-aos-delay="700">
+        <div class="category-header">
+          <div class="category-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3 class="category-title">Campus Enhancement</h3>
+        </div>
+
+        <div class="projects-list">
+          <div class="project-card" data-aos="fade-up" data-aos-delay="750">
+            <div class="project-header">
+              <h4 class="project-title">Family Park Renovation</h4>
+              <span class="project-status status-planning">Planning</span>
+            </div>
+            <p class="project-description">Renovation and maintenance work in Family Park including repairing of obstacles and facility improvements.</p>
+            <div class="project-meta">
+              <span class="project-impact">🌳 Recreation Enhancement</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="800">
+            <div class="project-header">
+              <h4 class="project-title">House Lawn Benches</h4>
+              <span class="project-status status-scheduled">Scheduled</span>
+            </div>
+            <p class="project-description">Fixing and placement of benches near Houses Lawns for student comfort and relaxation.</p>
+            <div class="project-meta">
+              <span class="project-timeline">📅 April 15, 2025</span>
+              <span class="project-location">📍 House Lawns</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="850">
+            <div class="project-header">
+              <h4 class="project-title">Principal Office Renovation</h4>
+              <span class="project-status status-completed">Completed</span>
+            </div>
+            <p class="project-description">Renovation of Principal Office and Conference Room to enhance administrative facilities.</p>
+            <div class="project-meta">
+              <span class="project-timeline">📅 May 12, 2025 - Ongoing</span>
+              <span class="project-location">📍 Administrative Block</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="900">
+            <div class="project-header">
+              <h4 class="project-title">Jinnah House Washrooms</h4>
+              <span class="project-status status-in-progress">In Progress</span>
+            </div>
+            <p class="project-description">Construction and renovation of washrooms in Jinnah House for improved student facilities.</p>
+            <div class="project-meta">
+              <span class="project-timeline">📅 Jun 10 - Aug 15, 2025</span>
+              <span class="project-location">📍 Jinnah House</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Gallery Carousel -->
+    <div class="carousel-container-dev">
+      <div class="carousel-wrapper-dev">
+        <div class="carousel-track-dev" id="carouselTrackDev">
+          <div class="carousel-slide-dev active">
+            <img
+              src="{% static 'media/home/dev_carousel/meeting_room.png' %}"
+              alt="Modern Meeting Room"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Administrative Excellence</h4>
+                <p class="slide-description-dev">Our modern meeting facilities support collaborative planning and decision-making for all development projects.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/solar_panel.png' %}"
+              alt="Solar Panel Installation - Sustainable Energy Initiative"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Solar Energy Initiative</h4>
+                <p class="slide-description-dev">247.5 KW solar plant installation featuring 428 high-efficiency panels for sustainable campus energy.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/tennis_court.png' %}"
+              alt="Tennis Court Construction - Sports Facility Enhancement"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Tennis Court Development</h4>
+                <p class="slide-description-dev">New tennis court construction opposite Junior House to expand our sports facilities and recreational opportunities.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/hospital_renovation.png' %}"
+              alt="Hospital Renovation - Healthcare Excellence"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Healthcare Modernization</h4>
+                <p class="slide-description-dev">Comprehensive hospital renovation with emergency cardiac room and advanced medical equipment for student healthcare.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/parents_parlour.png' %}"
+              alt="Family Park Renovation - Campus Enhancement"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Parents Parlour</h4>
+                <p class="slide-description-dev">A new parents parlour with modern infrastructure to facilitate parents and cadets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/camera_room.png' %}"
+              alt="Camera Room"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Security Enhancements</h4>
+                <p class="slide-description-dev">Installation of high-tech cameras in all houses, messes etc. ensure high level of surveillance and security for the cadets</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/crush_hall.png' %}"
+              alt="Crush Hall Renovation - Campus Enhancement"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Cadets Assembly Hall</h4>
+                <p class="slide-description-dev">Redesigning and renovation of Cadets' Assembly Crush hall entrance</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide-dev">
+            <img
+              src="{% static 'media/home/dev_carousel/parlour2.png' %}"
+              alt="Parlour Interior"
+              class="carousel-image-dev"
+              loading="lazy"
+            />
+            <div class="slide-overlay-dev">
+              <div class="slide-content-dev">
+                <h4 class="slide-title-dev">Parents Parlour Furnishing</h4>
+                <p class="slide-description-dev">Modern Facilities inside Parents' Parlour for convenience of Cadets and Parents.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-btn-dev carousel-btn-prev-dev" id="prevBtnDev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15,18 9,12 15,6"></polyline>
+        </svg>
+      </button>
+
+      <button class="carousel-btn-dev carousel-btn-next-dev" id="nextBtnDev" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9,18 15,12 9,6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carousel Indicators -->
+      <div class="carousel-indicators-dev">
+        <button class="indicator-dev active" data-slide="0" aria-label="Go to slide 1"></button>
+        <button class="indicator-dev" data-slide="1" aria-label="Go to slide 2"></button>
+        <button class="indicator-dev" data-slide="2" aria-label="Go to slide 3"></button>
+        <button class="indicator-dev" data-slide="3" aria-label="Go to slide 4"></button>
+        <button class="indicator-dev" data-slide="4" aria-label="Go to slide 5"></button>
+        <button class="indicator-dev" data-slide="5" aria-label="Go to slide 6"></button>
+        <button class="indicator-dev" data-slide="6" aria-label="Go to slide 7"></button>
+        <button class="indicator-dev" data-slide="7" aria-label="Go to slide 8"></button>
+      </div>
+
+      <!-- Carousel Progress Bar -->
+      <div class="carousel-progress-dev">
+        <div class="progress-bar-dev" id="progressBarDev"></div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section" data-aos="fade-up" data-aos-delay="1000">
+      <div class="cta-content">
+        <h3 class="cta-title">Building Tomorrow, Today</h3>
+        <p class="cta-description">These development projects represent our commitment to providing world-class facilities and infrastructure for our cadets and community.</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary">View Progress Updates</a>
+          <a href="{% url 'resources:contact_us' %}" class="btn btn-secondary">Contact Development Office</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

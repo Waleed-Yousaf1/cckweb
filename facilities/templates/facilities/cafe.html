@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cafe - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/cafe.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  The College Cafeteria
+{% endblock %}
+
+{% block hero_subtitle %}
+  Conversations, Laughs and Lasting Friendships
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title animate-fade-in">A Relaxing Space for a Light Bite</h2>
+    <p class="section-text">
+        Welcome to the College Café — a cozy and well-furnished retreat where cadets can unwind, socialize, and enjoy delicious food in a clean and vibrant setting. Whether it's a mid-day snack or an evening treat, the Café offers a variety of mouthwatering options to satisfy every craving.
+    </p>
+
+    <div class="feature-image">
+      <img src="{% static 'media/about/facilities/cafe/cafe.jpg' %}" alt="Board of Governors">
+    </div>
+
+    <div class="divider-line"></div>
+
+
+    <h3 class="subheading">What’s on the Menu?</h3>
+    <p class="section-text">
+      The College Cafeteria serves a delightful selection of freshly prepared snacks and light meals, including:
+    </p>
+    <ul class="sports-list">
+      <li>Crispy <strong>samosas</strong> &amp; tangy <strong>chaats</strong> (channa chaat, fruit chaat)</li>
+      <li><strong>Sandwiches, burgers</strong>, and quick <strong>hot meals</strong></li>
+      <li>Refreshing <strong>cold drinks</strong> and <strong>hot teas</strong></li>
+    </ul>
+    <p class="section-text">
+      Every item is prepared with care, focusing on <strong>taste, hygiene,</strong> and <strong>nutrition</strong>.
+    </p>
+
+    <h3 class="subheading">Indoor & Outdoor Comfort</h3>
+    <p class="section-text">
+          Whether you prefer the cozy indoor atmosphere or the open-air relaxation, the Café provides the perfect environment to enjoy your refreshments. It’s a favorite spot for cadets to gather, relax, and recharge between their busy schedules.
+    </p>
+
+    <div class="house-card images-section" style="--house-accent-color: var(--brand-blue);">
+      <div class="carousel-container">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="sportsCarouselTrack">
+            <div class="carousel-slide active">
+              <img src="{% static 'media/about/facilities/cafe/1.jpg' %}" alt="Football training" loading="lazy">
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/cafe/2.jpg' %}" alt="Annual Cafe Day" loading="lazy">
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/cafe/3.jpg' %}" alt="Cadets in relay race" loading="lazy">
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/cafe/4.jpg' %}" alt="Basketball match" loading="lazy">
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/cafe/5.jpg' %}" alt="Swimming competition" loading="lazy">
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/cafe/6.jpg' %}" alt="Athletics long jump" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Navigation arrows -->
+          <button class="carousel-btn carousel-btn-prev" id="sportsPrevBtn" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="carousel-btn carousel-btn-next" id="sportsNextBtn" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="sportsCarouselDots">
+          <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+          <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+          <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+          <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+          <button class="carousel-dot" data-slide="4" aria-label="Go to slide 5"></button>
+          <button class="carousel-dot" data-slide="5" aria-label="Go to slide 6"></button>
+
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subheading">Clean, Comfortable & Cadet-Friendly</h3>
+    <p class="section-text">
+        The College places a high emphasis on cleanliness and hygiene, maintaining a spotless and welcoming space that aligns with the high standards of Cadet College Kohat. Regular inspections and quality checks ensure the Café remains a safe and enjoyable environment for all.
+    </p>
+
+    <div class="yellow-card">
+      <blockquote>
+        "Great conversations, quick bites, and moments of refreshment — all happen at the heart of cadet life: the College Café."
+      </blockquote>
+    </div>
+
+
+
+
+  </div>
+</section>
+{% endblock %}

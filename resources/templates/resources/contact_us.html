@@ -1,0 +1,499 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/resources/contact_us.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/resources/contact_us.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/resources/contact_us.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Contact Us
+{% endblock %}
+
+{% block hero_subtitle %}
+  We're here to help and answer any questions you may have about Cadet College Kohat
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+  <div class="container">
+
+    <!-- Contact Introduction -->
+    <div class="contact-intro">
+      <div class="intro-content">
+        <h2 class="section-title">
+          <span class="title-icon">💬</span>
+          Get in Touch
+        </h2>
+        <p class="intro-text">
+          Have questions about admissions, academics, or campus life? We'd love to hear from you.
+          Whether you're a prospective cadet, parent, or simply curious about our institution,
+          our team is ready to assist you.
+        </p>
+
+        <div class="contact-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">⚡</div>
+            <div class="highlight-content">
+              <h3>Quick Response</h3>
+              <p>We respond to all inquiries within 24-48 hours</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">🎯</div>
+            <div class="highlight-content">
+              <h3>Expert Guidance</h3>
+              <p>Get answers from our experienced staff</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon">🤝</div>
+            <div class="highlight-content">
+              <h3>Personal Support</h3>
+              <p>Dedicated assistance for your specific needs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Contact Content -->
+    <div class="contact-main">
+
+      <!-- Contact Form -->
+      <div class="contact-form-section">
+        <div class="form-header">
+          <h2 class="form-title">
+            <span class="form-icon">📝</span>
+            Send us a Message
+          </h2>
+          <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible</p>
+        </div>
+
+        <!-- Success/Error Messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible">
+              <div class="alert-content">
+                <span class="alert-icon">
+                  {% if message.tags == 'success' %}✅{% elif message.tags == 'error' %}❌{% else %}ℹ️{% endif %}
+                </span>
+                <span class="alert-message">{{ message }}</span>
+              </div>
+              <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="contact-form" id="contactForm" novalidate>
+          {% csrf_token %}
+
+          <div class="form-grid">
+            <!-- Personal Information -->
+            <div class="form-section">
+              <h3 class="section-subtitle">Personal Information</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.name.id_for_label }}" class="form-label">
+                    Full Name <span class="required">*</span>
+                  </label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                    <div class="form-error">{{ form.name.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="form-group">
+                  <label for="{{ form.email.id_for_label }}" class="form-label">
+                    Email Address <span class="required">*</span>
+                  </label>
+                  {{ form.email }}
+                  {% if form.email.errors %}
+                    <div class="form-error">{{ form.email.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.phone.id_for_label }}" class="form-label">
+                    Phone Number
+                  </label>
+                  {{ form.phone }}
+                  {% if form.phone.errors %}
+                    <div class="form-error">{{ form.phone.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="form-group">
+                  <label for="{{ form.inquiry_type.id_for_label }}" class="form-label">
+                    Inquiry Type <span class="required">*</span>
+                  </label>
+                  {{ form.inquiry_type }}
+                  {% if form.inquiry_type.errors %}
+                    <div class="form-error">{{ form.inquiry_type.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="form-section">
+              <h3 class="section-subtitle">Additional Information (Optional)</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.organization.id_for_label }}" class="form-label">
+                    School/Organization
+                  </label>
+                  {{ form.organization }}
+                </div>
+
+                <div class="form-group">
+                  <label for="{{ form.city.id_for_label }}" class="form-label">
+                    City
+                  </label>
+                  {{ form.city }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.country.id_for_label }}" class="form-label">
+                  Country
+                </label>
+                {{ form.country }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Section -->
+          <div class="form-section full-width">
+            <h3 class="section-subtitle">Your Message</h3>
+
+            <div class="form-group">
+              <label for="{{ form.subject.id_for_label }}" class="form-label">
+                Subject <span class="required">*</span>
+              </label>
+              {{ form.subject }}
+              {% if form.subject.errors %}
+                <div class="form-error">{{ form.subject.errors.0 }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.message.id_for_label }}" class="form-label">
+                Message <span class="required">*</span>
+              </label>
+              {{ form.message }}
+              <div class="form-help">Please provide as much detail as possible to help us assist you better.</div>
+              {% if form.message.errors %}
+                <div class="form-error">{{ form.message.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Newsletter Subscription -->
+          <div class="form-section full-width">
+            <div class="form-group checkbox-group">
+              <div class="checkbox-container">
+                {{ form.subscribe_newsletter }}
+                <label for="{{ form.subscribe_newsletter.id_for_label }}" class="checkbox-label">
+                  Subscribe to our newsletter for updates and announcements
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" style="display: none;">
+                <span class="loading-spinner"></span>
+                Sending...
+              </span>
+            </button>
+
+            <div class="form-note">
+              <span class="required">*</span> Required fields
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact Information Sidebar -->
+      <div class="contact-info-section">
+
+        <!-- Primary Contact Info -->
+        <div class="info-card primary-contact">
+          <h3 class="card-title">
+            <span class="card-icon">🏫</span>
+            Primary Contact
+          </h3>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-content">
+                <strong>Address</strong>
+                <span>Cadet College Kohat<br>Khyber Pakhtunkhwa, Pakistan</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-content">
+                <strong>Phone</strong>
+                <span>
+                  <a href="tel:+92922864600">+92 922 864600</a><br>
+                  <a href="tel:+92922864601">+92 922 864601</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-content">
+                <strong>Email</strong>
+                <span><a href="mailto:info@cck.edu.pk">info@cck.edu.pk</a></span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🌐</div>
+              <div class="contact-content">
+                <strong>Website</strong>
+                <span><a href="http://www.cck.edu.pk" target="_blank">www.cck.edu.pk</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Contacts -->
+        {% if contact_info %}
+        <div class="info-card department-contacts">
+          <h3 class="card-title">
+            <span class="card-icon">🏢</span>
+            Department Contacts
+          </h3>
+
+          <div class="departments-list">
+            {% for contact in contact_info %}
+            <div class="department-item">
+              <h4 class="department-name">{{ contact.department }}</h4>
+              <p class="department-title">{{ contact.title }}</p>
+              {% if contact.phone %}
+              <div class="department-contact">
+                <span class="contact-label">Phone:</span>
+                <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
+              </div>
+              {% endif %}
+              {% if contact.email %}
+              <div class="department-contact">
+                <span class="contact-label">Email:</span>
+                <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+              </div>
+              {% endif %}
+              {% if contact.office_hours %}
+              <div class="department-contact">
+                <span class="contact-label">Hours:</span>
+                <span>{{ contact.office_hours }}</span>
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Office Hours -->
+        <div class="info-card office-hours">
+          <h3 class="card-title">
+            <span class="card-icon">🕒</span>
+            Office Hours
+          </h3>
+
+          <div class="hours-list">
+            <div class="hours-item">
+              <span class="day">Monday - Friday</span>
+              <span class="time">8:00 AM - 5:00 PM</span>
+            </div>
+            <div class="hours-item">
+              <span class="day">Saturday</span>
+              <span class="time">9:00 AM - 2:00 PM</span>
+            </div>
+            <div class="hours-item">
+              <span class="day">Sunday</span>
+              <span class="time">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-note">
+            <strong>Note:</strong> During examination periods and holidays,
+            office hours may vary. Please call ahead to confirm availability.
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="info-card quick-links">
+          <h3 class="card-title">
+            <span class="card-icon">🔗</span>
+            Quick Links
+          </h3>
+
+          <div class="links-list">
+            <a href="{% url 'admissions_process' %}" class="quick-link">
+              <span class="link-icon">📋</span>
+              <span>Admission Process</span>
+            </a>
+
+            <a href="{% url 'campus_facilities' %}" class="quick-link">
+              <span class="link-icon">🏫</span>
+              <span>Campus Facilities</span>
+            </a>
+            <a href="{% url 'updates:career_opportunities' %}" class="quick-link">
+              <span class="link-icon">💼</span>
+              <span>Career Opportunities</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    {% if faqs %}
+    <div class="faq-section">
+      <h2 class="section-title">
+        <span class="title-icon">❓</span>
+        Frequently Asked Questions
+      </h2>
+
+      <div class="faq-categories">
+        <button class="faq-category-btn active" data-category="all">All Questions</button>
+        {% for category_code, category_name in faq_categories %}
+        <button class="faq-category-btn" data-category="{{ category_code }}">{{ category_name }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="faq-list" id="faqList">
+        {% for faq in faqs %}
+        <div class="faq-item" data-category="{{ faq.category }}">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>{{ faq.question }}</h3>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              {{ faq.answer|safe }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Map Section -->
+    <div class="map-section">
+      <h2 class="section-title">
+        <span class="title-icon">🗺️</span>
+        Find Us
+      </h2>
+
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div class="map-content">
+            <div class="map-icon">📍</div>
+            <h3>Cadet College Kohat</h3>
+            <p>Khyber Pakhtunkhwa, Pakistan</p>
+            <a href="https://maps.google.com/?q=Cadet+College+Kohat" target="_blank" class="map-link">
+              <span class="link-icon">🔗</span>
+              View on Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="map-info">
+          <h3>Getting Here</h3>
+          <div class="directions-list">
+            <div class="direction-item">
+              <span class="direction-icon">🚗</span>
+              <div class="direction-content">
+                <strong>By Car</strong>
+                <p>Located on the main Kohat-Peshawar Road, easily accessible from major cities</p>
+              </div>
+            </div>
+
+            <div class="direction-item">
+              <span class="direction-icon">🚌</span>
+              <div class="direction-content">
+                <strong>By Bus</strong>
+                <p>Regular bus services available from Peshawar, Islamabad, and other major cities</p>
+              </div>
+            </div>
+
+            <div class="direction-item">
+              <span class="direction-icon">✈️</span>
+              <div class="direction-content">
+                <strong>By Air</strong>
+                <p>Nearest airport is Peshawar (45 minutes drive), with connections to major cities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section">
+      <div class="cta-content">
+        <h2>Still Have Questions?</h2>
+        <p>Don't hesitate to reach out. We're here to help you every step of the way.</p>
+        <div class="cta-buttons">
+          <a href="tel:+92922864600" class="btn-cta primary">
+            <span class="btn-icon">📞</span>
+            Call Us Now
+          </a>
+          <a href="mailto:info@cck.edu.pk" class="btn-cta secondary">
+            <span class="btn-icon">✉️</span>
+            Send Email
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-stats">
+        <div class="stat-item">
+          <div class="stat-number">24-48</div>
+          <div class="stat-label">Hours Response Time</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Inquiries Answered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

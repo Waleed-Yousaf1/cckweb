@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Gallery - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/resources/photo_gallery.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/resources/photo_gallery.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/resources/photo_gallery.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  Photo Gallery
+{% endblock %}
+
+{% block hero_subtitle %}
+  Explore the visual journey of Cadet College Kohat through our comprehensive photo collection
+{% endblock %}
+
+{% block content %}
+
+<section class="gallery-section">
+  <div class="container">
+
+    <!-- Gallery Header with Filters -->
+    <div class="gallery-header">
+      <div class="gallery-controls">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            <span class="filter-icon">🖼️</span>
+            All
+            <span class="count">{{ photos|length }}</span>
+          </button>
+          <button class="filter-btn" data-filter="sports">
+            <span class="filter-icon">🏆</span>
+            Sports
+            <span class="count">{{ sports_count }}</span>
+          </button>
+          <button class="filter-btn" data-filter="history">
+            <span class="filter-icon">📜</span>
+            History
+            <span class="count">{{ history_count }}</span>
+          </button>
+          <button class="filter-btn" data-filter="buildings">
+            <span class="filter-icon">🏛️</span>
+            Buildings
+            <span class="count">{{ buildings_count }}</span>
+          </button>
+          <button class="filter-btn" data-filter="facilities">
+            <span class="filter-icon">🏢</span>
+            Facilities
+            <span class="count">{{ facilities_count }}</span>
+          </button>
+          <button class="filter-btn" data-filter="others">
+            <span class="filter-icon">📷</span>
+            Others
+            <span class="count">{{ others_count }}</span>
+          </button>
+        </div>
+
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" title="Grid View">
+            <span class="view-icon">⊞</span>
+          </button>
+          <button class="view-btn" data-view="masonry" title="Masonry View">
+            <span class="view-icon">⊟</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-stats">
+        <span class="photos-count">
+          Showing <span id="visibleCount">{{ photos|length }}</span> of {{ photos|length }} photos
+        </span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" id="gallerySearch" placeholder="Search photos by caption..." class="search-input">
+      <button class="search-btn" type="button">
+        <span class="search-icon">🔍</span>
+      </button>
+      <button class="clear-search" id="clearSearch" style="display: none;">
+        <span class="clear-icon">✕</span>
+      </button>
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="gallery-grid" id="photoGrid">
+      {% for photo in photos %}
+      <div class="photo-item"
+           data-category="{{ photo.category }}"
+           data-caption="{{ photo.caption|default:'' }}"
+           data-id="{{ photo.id }}">
+        <div class="photo-container">
+          <img src="{{ photo.image.url }}"
+               alt="{{ photo.alt_text }}"
+               loading="lazy"
+               class="gallery-image">
+
+          <div class="photo-overlay">
+            <div class="overlay-content">
+              <button class="zoom-btn" aria-label="View full size">
+                <span class="zoom-icon">🔍</span>
+              </button>
+              {% if photo.caption %}
+                <div class="photo-caption-preview">
+                  {{ photo.caption|truncatewords:8 }}
+                </div>
+              {% endif %}
+            </div>
+            <div class="category-badge">{{ photo.get_category_display }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">📷</div>
+      <h3>No Photos Found</h3>
+      <p>Try adjusting your filters or search terms to find what you're looking for.</p>
+      <button class="reset-filters-btn" id="resetFilters">Reset Filters</button>
+    </div>
+
+    <!-- Load More Button -->
+    {% if photos|length > 20 %}
+    <div class="load-more-section">
+      <button class="load-more-btn" id="loadMoreBtn">
+        Load More Photos
+        <span class="loading-spinner" style="display: none;">⏳</span>
+      </button>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <div class="lightbox-container">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+      <span class="close-icon">✕</span>
+    </button>
+
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImage" class="lightbox-img">
+
+      <div class="lightbox-info">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-category" id="lightboxCategory"></div>
+      </div>
+    </div>
+
+    <div class="lightbox-navigation">
+      <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous image">
+        <span class="nav-icon">←</span>
+      </button>
+      <button class="nav-btn next-btn" id="nextBtn" aria-label="Next image">
+        <span class="nav-icon">→</span>
+      </button>
+    </div>
+
+    <div class="lightbox-counter">
+      <span id="imageCounter">1 / {{ photos|length }}</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

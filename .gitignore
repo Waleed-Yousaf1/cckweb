@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS/editor cruft
+.DS_Store
+.idea/
+.vscode/
+
+# Logs & coverage
+*.log
+coverage/
+.pytest_cache/
+
+# Django stuff
+db.sqlite3
+*.sqlite3
+media/                 # user-uploaded files (don’t version)
+staticfiles/           # your STATIC_ROOT (collectstatic output)
+static_root/           # sometimes people use this name
+# NOTE: keep your app-level static/ source files tracked, only ignore the collected output dir above
+
+# Secrets
+.env

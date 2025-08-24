@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gymnasium - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/about/facilities/facilities_main.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/about/facilities/facilities_main.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/about/gym.png' %}
+{% endblock %}
+
+{% block hero_title %}
+  Gymnasium & Squash Court
+{% endblock %}
+
+{% block hero_subtitle %}
+  Strength, Endurance, and Physical Excellence
+{% endblock %}
+
+{% block content %}
+<section class="sports-section">
+  <div class="container">
+    <h2 class="section-title slide-up animate-fade-in">Strength, Endurance, and Physical Excellence</h2>
+    <p class="section-text text-fade">
+      At Cadet College Kohat, we believe in shaping the mind and body. Our Gymnasium is a state-of-the-art facility designed to support the physical development of cadets through structured physical training, indoor sports, and gymnastic activities.
+    </p>
+
+    <div class="feature-image image-scale">
+      <img src="{% static 'media/about/facilities/gym/gym.png' %}" alt="Gymnasium">
+    </div>
+
+    <div class="divider-line slide-up"></div>
+
+    <h3 class="subheading slide-up">Well-Equipped and Spacious Facility</h3>
+    <p class="section-text text-fade">
+      The College Gymnasium is equipped with a wide range of gymnastic equipment and an obstacle course designed to enhance cadets' fitness levels and agility. Whether it's for strength training, cardio workouts, or endurance challenges, our gym provides a full spectrum of physical development opportunities.
+    </p>
+
+    <h3 class="subheading slide-up">Indoor Sports and Games</h3>
+    <p class="section-text text-fade">
+      Apart from gym training, the Gymnasium offers a perfect setting for indoor games and sports. Cadets can engage in various activities like basketball, table tennis, badminton, and other indoor competitive sports. This environment encourages teamwork, discipline, and healthy competition.
+    </p>
+
+    <h3 class="subheading slide-up">Physical Training for Every Cadet</h3>
+    <p class="section-text text-fade">
+      Our gymnasium is not only about fitness; it's about building character, improving resilience, and preparing cadets for their academic and leadership challenges. The training provided in this facility is guided by qualified instructors to ensure that every cadet reaches their full potential.
+    </p>
+
+    <h3 class="subheading slide-up">Gymnasium Features</h3>
+    <ul class="sports-list text-fade">
+      <li>Spacious Indoor Gymnasium</li>
+      <li>Gymnastic Equipment</li>
+      <li>Obstacle Course</li>
+      <li>Indoor Games Facilities</li>
+      <li>Fully Equipped for Physical Training</li>
+      <li>Qualified Physical Trainers</li>
+    </ul>
+
+    <h3 class="subheading slide-up">College Squash Court: A Court for Champions</h3>
+    <p class="section-text text-fade">
+      In addition to our comprehensive gymnasium, Cadet College Kohat boasts a dedicated Squash Court designed for cadets to engage in one of the most demanding and rewarding sports.
+    </p>
+
+    <h3 class="subheading slide-up">Squash for Physical and Mental Fitness</h3>
+    <p class="section-text text-fade">
+      Squash is a dynamic game that tests both the body and mind. Our Squash Court is built to provide cadets with the perfect space to practice and improve their skills in this fast-paced, strategic sport.
+    </p>
+
+    <h3 class="subheading slide-up">Enhancing Competitive Spirit</h3>
+    <p class="section-text text-fade">
+      With regular squash competitions and training sessions, cadets learn the importance of strategy, agility, and mental toughness. Squash also helps in building a competitive spirit while focusing on discipline and precision.
+    </p>
+
+    <h3 class="subheading slide-up">Squash Court Features</h3>
+    <ul class="sports-list text-fade">
+      <li>Professional-grade Squash Court</li>
+      <li>Space for Training and Tournaments</li>
+      <li>Focused on Enhancing Physical and Mental Agility</li>
+      <li>Encourages Teamwork and Individual Excellence</li>
+    </ul>
+
+    <p class="section-text text-fade">
+      Both our Gymnasium and Squash Court contribute significantly to the holistic development of cadets, preparing them not only academically but physically and mentally for the challenges ahead.
+    </p>
+
+    <!-- Gallery Section -->
+    <div class="house-card images-section card-animate" style="--house-accent-color: var(--brand-blue);">
+      <div class="carousel-container">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="sportsCarouselTrack">
+            <div class="carousel-slide active">
+              <img src="{% static 'media/about/facilities/gym/1.jpg' %}" alt="Cadets using gym equipment" loading="lazy">
+              <div class="carousel-caption">Squash Court Exterior</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/gym/2.jpg' %}" alt="Obstacle course training" loading="lazy">
+              <div class="carousel-caption">Gymnasium Physical Exercise Equipment</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/gym/3.jpg' %}" alt="Indoor basketball match" loading="lazy">
+              <div class="carousel-caption">Squash Court</div>
+            </div>
+            <div class="carousel-slide">
+              <img src="{% static 'media/about/facilities/gym/4.jpg' %}" alt="Squash court in use" loading="lazy">
+              <div class="carousel-caption">Gymnasium</div>
+            </div>
+          </div>
+
+          <!-- Navigation arrows -->
+          <button class="carousel-btn carousel-btn-prev" id="sportsPrevBtn" aria-label="Previous image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="carousel-btn carousel-btn-next" id="sportsNextBtn" aria-label="Next image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="sportsCarouselDots">
+          <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+          <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+          <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+          <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

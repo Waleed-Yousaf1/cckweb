@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}News & Updates - Cadet College Kohat{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/updates/articles_overview.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/updates/articles_overview.js' %}"></script>
+{% endblock %}
+
+{% block hero_image %}
+  {% static 'media/thumbs/updates/article_hero.jpg' %}
+{% endblock %}
+
+{% block hero_title %}
+  News & Updates
+{% endblock %}
+
+{% block hero_subtitle %}
+  Stay informed with the latest news, announcements, and updates from Cadet College Kohat
+{% endblock %}
+
+{% block content %}
+
+<section class="articles-section">
+  <div class="container">
+
+
+    <!-- Featured Articles Section -->
+    {% if featured_articles %}
+    <div class="featured-section">
+      <h2 class="section-title">Featured Articles</h2>
+      <div class="featured-grid">
+        {% for article in featured_articles %}
+        <article class="featured-card" data-article-id="{{ article.id }}">
+          <div class="featured-image">
+            {% if article.thumbnail %}
+              <img src="{{ article.thumbnail.url }}" alt="{{ article.title }}" loading="lazy">
+            {% else %}
+              <div class="placeholder-image">
+                <span class="placeholder-icon">📰</span>
+              </div>
+            {% endif %}
+            <div class="featured-badge">Featured</div>
+          </div>
+
+          <div class="featured-content">
+            <div class="article-meta">
+              <span class="author">{{ article.author }}</span>
+              <span class="date">{{ article.published_at|date:"M d, Y" }}</span>
+            </div>
+
+            <h3 class="article-title">
+              <a href="{% url 'updates:article_detail' article.slug %}">{{ article.title }}</a>
+            </h3>
+
+            {% if article.excerpt %}
+              <div class="article-excerpt">
+                {{ article.excerpt|striptags|truncatewords:25 }}
+              </div>
+            {% endif %}
+
+            <a href="{% url 'updates:article_detail' article.slug %}" class="read-more-btn">
+              Read More
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+
+
+    <!-- Filter and Search Section -->
+    <div class="articles-header">
+      <div class="articles-controls">
+        <div class="search-container">
+          <input type="text" id="articleSearch" placeholder="Search articles..." class="search-input">
+          <button class="search-btn" type="button">
+            <span class="search-icon">🔍</span>
+          </button>
+        </div>
+
+        <div class="filter-container">
+          <select id="statusFilter" class="filter-select">
+            <option value="all">All Articles</option>
+            <option value="featured">Featured</option>
+            <option value="recent">Recent</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="articles-count">
+        <span id="articlesCount">{{ articles|length }}</span> article{{ articles|length|pluralize }} found
+      </div>
+    </div>
+
+    <!-- All Articles Section -->
+    <div class="articles-grid-section">
+      <h2 class="section-title">
+        {% if featured_articles %}All Articles{% else %}Latest Articles{% endif %}
+      </h2>
+
+      <div class="articles-grid" id="articlesGrid">
+        {% for article in articles %}
+        <article class="article-card" data-article-id="{{ article.id }}" data-featured="{{ article.featured|yesno:'true,false' }}">
+          <div class="article-image">
+            {% if article.thumbnail %}
+              <img src="{{ article.thumbnail.url }}" alt="{{ article.title }}" loading="lazy">
+            {% else %}
+              <div class="placeholder-image">
+                <span class="placeholder-icon">📰</span>
+              </div>
+            {% endif %}
+
+            {% if article.featured %}
+              <div class="featured-badge">Featured</div>
+            {% endif %}
+          </div>
+
+          <div class="article-content">
+            <div class="article-meta">
+              <span class="author">
+                <span class="author-icon">👤</span>
+                {{ article.author }}
+              </span>
+              <span class="date">
+                <span class="date-icon">📅</span>
+                {{ article.published_at|date:"M d, Y" }}
+              </span>
+            </div>
+
+            <h3 class="article-title">
+              <a href="{% url 'updates:article_detail' article.slug %}">{{ article.title }}</a>
+            </h3>
+
+            {% if article.excerpt %}
+              <div class="article-excerpt">
+                {{ article.excerpt|striptags|truncatewords:20 }}
+              </div>
+            {% endif %}
+
+            <div class="article-footer">
+
+
+              <button class="btn17-arrow-slide-cont btn17-arrow-slide-cont--black">
+                <span class="btn17-arrow-slide-circle" aria-hidden="true">
+                    <span class="btn17-arrow-slide-arrow btn17-arrow-slide-icon">
+                    </span>
+                </span>
+                <a href="{% url 'updates:article_detail' article.slug %}" class="btn17-arrow-slide-text">Read More</a>
+              </button>
+
+
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% if not articles %}
+      <div class="no-articles">
+        <div class="no-articles-icon">📰</div>
+        <h3>No Articles Found</h3>
+        <p>There are currently no published articles. Please check back later for updates.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Load More Section -->
+    {% if articles|length > 9 %}
+    <div class="load-more-section">
+      <button class="load-more-btn" id="loadMoreBtn">
+        Load More Articles
+        <span class="loading-spinner" style="display: none;">⏳</span>
+      </button>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}
